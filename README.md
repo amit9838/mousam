@@ -148,21 +148,3 @@ Mousam is translated into 21 languages and every language lives in [po/](po/). S
 ## License
 
 Mousam is free software, released under the [GNU General Public License v3.0 or later](COPYING).
-
-<div align="center">
- <h2>Support</h2>
-I hope you ❤️ <b>Mousam</b>, if you think it is worth supporting you can do so using below methods
-<br>
-<br>
- 
-<div>
-<a href="https://www.paypal.com/ncp/payment/MDNGWG9HQZDCE">
- <img src=https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/PayPal.svg/1280px-PayPal.svg.png alt="cards"  width="128" />    
-</a>
-<span>&nbsp; &nbsp; &nbsp;</span>
-<a href="https://www.buymeacoffee.com/ami9838">
-    <img className="mt-4" alt="support" width="128" src="https://miro.medium.com/1*QCQqlZr6doDP-cszzpaSpw.png" />
-</a>
-</div>
-<div align="center">
-</div>
