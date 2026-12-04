@@ -1,5 +1,5 @@
 # These are supported funding model platforms
-github: #github sponsor id
+github: amit9838
 patreon: # Replace with a single Patreon username
 ko_fi: #ko-fi sponsor id
 tidelift: # Replace with a single Tidelift platform-name/package-name e.g., npm/babel
@@ -8,5 +8,6 @@ liberapay: # Replace with a single Liberapay username
 issuehunt: # Replace with a single IssueHunt username
 otechie: # Replace with a single Otechie username
 lfx_crowdfunding: # Replace with a single LFX Crowdfunding project-name e.g., cloud-foundry
-custom: ["https://www.paypal.com/ncp/payment/MDNGWG9HQZDCE", "https://www.buymeacoffee.com/ami9838",]
+buy_me_a_coffee: ami9838
+custom: ["https://www.paypal.com/ncp/payment/MDNGWG9HQZDCE"]
 
