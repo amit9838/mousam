@@ -28,7 +28,7 @@ const number = (value: number) => value.toLocaleString("en-US");
 
     <div class="space-y-6 lg:border-l lg:border-white/10 lg:pl-12">
       <Stat value={number(installs.total)}>
-        installs on <TextLink href={LINKS.flathub}>Flathub</TextLink>, {number(installs.lastMonth)} of them in the last month
+        installs on <TextLink href={LINKS.flathub}>Flathub</TextLink>
       </Stat>
       <div class="border-t border-white/10 pt-6">
         <Stat value={DISTRO_COUNT}>Linux distributions package it, besides Flathub and Snap</Stat>

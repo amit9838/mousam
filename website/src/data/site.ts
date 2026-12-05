@@ -23,7 +23,7 @@ export const LINKS = {
 };
 
 // The install numbers used when Flathub cannot be reached at build time (see flathub.ts)
-export const FLATHUB_FALLBACK = { total: 135129, lastMonth: 8941 };
+export const FLATHUB_FALLBACK = { total: 135129 };
 
 export const NAV_LINKS = [
   { label: "Features", href: "#features" },

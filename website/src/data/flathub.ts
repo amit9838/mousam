@@ -4,7 +4,6 @@ const STATS_URL = "https://flathub.org/api/v2/stats/io.github.amit9838.mousam";
 
 export interface FlathubInstalls {
   total: number;
-  lastMonth: number;
 }
 
 /**
@@ -18,10 +17,8 @@ export async function flathubInstalls(): Promise<FlathubInstalls> {
     const response = await fetch(STATS_URL, { signal: AbortSignal.timeout(10_000) });
     if (!response.ok) return FLATHUB_FALLBACK;
     const data = await response.json();
-    if (!Number.isInteger(data.installs_total) || !Number.isInteger(data.installs_last_month)) {
-      return FLATHUB_FALLBACK;
-    }
-    return { total: data.installs_total, lastMonth: data.installs_last_month };
+    if (!Number.isInteger(data.installs_total)) return FLATHUB_FALLBACK;
+    return { total: data.installs_total };
   } catch (error) {
     console.warn(`Flathub stats not available, using saved numbers: ${error}`);
     return FLATHUB_FALLBACK;
