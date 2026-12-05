@@ -28,12 +28,22 @@ export const FLATHUB_FALLBACK = { total: 135129 };
 // How the page presents itself to search engines, browsers and link previews (see Layout.astro)
 export const SITE = {
   name: "Mousam",
-  title: "Mousam – a free weather app for Linux",
+  title: "Mousam – Weather at a glance | Free Weather App for Linux",
   description:
-    "Mousam is a free, open-source weather app for Linux, built with GTK 4 and libadwaita. Forecasts, air quality and a one-line overview of the next few hours. On Flathub and the Snap Store.",
+    "Free, open-source weather app for Linux, built with GTK 4 and libadwaita. Hourly and 7-day forecasts, air quality and a short overview. On Flathub and Snap.",
   themeColor: "#1f5492",
   imageAlt: "A low-poly landscape with a sun, rain clouds and a river, the artwork of the Mousam weather app",
   twitter: "@AMIT0539",
+  keywords:
+    "Linux weather app, GNOME weather app, GTK 4 weather, libadwaita, Flatpak, Snap, Flathub, Open-Meteo, air quality, open source",
+  featureList: [
+    "Current conditions with levels for wind, humidity, pressure and UV index",
+    "Hourly, tomorrow and 7-day forecasts with graphs",
+    "Air quality with US and EU AQI, pollutants and pollen",
+    "Sun and moon card",
+    "One-line overview of the next few hours, also as a notification",
+    "Saved locations, metric and imperial units, compact window",
+  ],
 };
 
 export const NAV_LINKS = [

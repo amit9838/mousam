@@ -1,7 +1,8 @@
 ---
 import "../styles/global.css";
 import favicon from "../assets/mousam.svg";
-import { AUTHOR, LINKS, SITE } from "../data/site";
+import { AUTHOR, LINKS, SCREENSHOTS, SITE } from "../data/site";
+import { latestReleaseNotes } from "../data/release";
 
 // Public files and absolute addresses. The site lives under a base path (/mousam).
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -9,21 +10,45 @@ const origin = Astro.site!.href.replace(/\/$/, "");
 const pageUrl = `${origin}${base}/`;
 const publicUrl = (file: string) => `${origin}${base}/${file}`;
 
-// What search engines read about the app (schema.org SoftwareApplication)
+const release = latestReleaseNotes();
+const author = { "@type": "Person", name: AUTHOR.name, url: AUTHOR.links[0].href };
+
+// What search engines read about the app and the site (schema.org)
 const structuredData = {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  name: SITE.name,
-  description: SITE.description,
-  url: pageUrl,
-  image: publicUrl("icon-512.png"),
-  applicationCategory: "UtilitiesApplication",
-  operatingSystem: "Linux",
-  downloadUrl: LINKS.flathub,
-  license: LINKS.gpl,
-  isAccessibleForFree: true,
-  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-  author: { "@type": "Person", name: AUTHOR.name, url: AUTHOR.links[0].href },
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": `${pageUrl}#app`,
+      name: SITE.name,
+      description: SITE.description,
+      url: pageUrl,
+      image: publicUrl("icon-512.png"),
+      screenshot: SCREENSHOTS.map((shot) => shot.src),
+      applicationCategory: "UtilitiesApplication",
+      operatingSystem: "Linux",
+      softwareVersion: release.version,
+      datePublished: release.date,
+      featureList: SITE.featureList,
+      keywords: SITE.keywords,
+      downloadUrl: LINKS.flathub,
+      installUrl: LINKS.flathub,
+      codeRepository: LINKS.repo,
+      license: LINKS.gpl,
+      isAccessibleForFree: true,
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      author,
+      sameAs: [LINKS.repo, LINKS.flathub],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${pageUrl}#website`,
+      name: SITE.name,
+      url: pageUrl,
+      inLanguage: "en",
+      publisher: author,
+    },
+  ],
 };
 ---
 
@@ -35,7 +60,9 @@ const structuredData = {
     <title>{SITE.title}</title>
     <meta name="description" content={SITE.description} />
     <link rel="canonical" href={pageUrl} />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="author" content={AUTHOR.name} />
+    <meta name="keywords" content={SITE.keywords} />
     <meta name="theme-color" content={SITE.themeColor} />
     <meta name="color-scheme" content="dark" />
 
@@ -51,6 +78,7 @@ const structuredData = {
     <meta property="og:url" content={pageUrl} />
     <meta property="og:locale" content="en" />
     <meta property="og:image" content={publicUrl("og-image.jpg")} />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={SITE.imageAlt} />
@@ -64,6 +92,8 @@ const structuredData = {
 
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+    <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"

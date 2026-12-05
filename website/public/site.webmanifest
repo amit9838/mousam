@@ -1,7 +1,7 @@
 {
   "name": "Mousam",
   "short_name": "Mousam",
-  "description": "A free weather app for Linux",
+  "description": "Weather at a glance, a free weather app for Linux",
   "start_url": "/mousam/",
   "scope": "/mousam/",
   "display": "browser",
