@@ -1,5 +1,6 @@
 ---
 import { RELEASES_URL } from "../data/site";
+import Icon from "./ui/Icon.astro";
 import { latestReleaseNotes } from "../data/release";
 
 // The version known when the site was built; the script below shows a newer one if there is one
@@ -14,11 +15,8 @@ const { version } = latestReleaseNotes();
   class="inline-flex max-w-full items-center gap-2.5 whitespace-nowrap rounded-full bg-white/10 px-4 py-2 text-sm transition-colors hover:bg-white/15"
 >
   <span class="size-2 rounded-full bg-yellow-300" aria-hidden="true"></span>
-  <span class="font-semibold text-white/60">
-    Released: <span data-release-text class="text-white">Mousam {version}</span>
-  </span>
-  <!-- Hidden on the narrowest phones, where it would not fit on one line -->
-  <span class="hidden text-white/70 min-[384px]:inline">See what changed</span>
+  <span data-release-text class="font-semibold">Mousam {version} is out</span>
+  <Icon name="chevron-right" class="text-xs text-white/70" />
 </a>
 
 <script>
@@ -31,7 +29,7 @@ const { version } = latestReleaseNotes();
 
   function show(release: { version: string; url: string }) {
     badge.href = release.url;
-    text.textContent = `Mousam ${release.version}`;
+    text.textContent = `Mousam ${release.version} is out`;
   }
 
   const saved = cachedRelease();

@@ -45,17 +45,26 @@
     scroll-padding-inline-start: max(1.5rem, calc((100vw - 70rem) / 2 + 1.5rem));
   }
 
+  /* The hero's background. On phones it holds one flat slate (#364559) behind the artwork, the
+     colour the phone picture starts with, so the picture's top edge has no line. From lg up the
+     artwork sits on the right and the background is the blue-grey gradient. */
+  .hero-bg {
+    background-image: linear-gradient(to bottom, #1f5492, #364559 50%, #364559 72%, #1e2027);
+  }
+
+  @media (min-width: 1024px) {
+    .hero-bg {
+      background-image: linear-gradient(to bottom, #1f5492, #586a82 72%, #1e2027);
+    }
+  }
+
   /* Hero artwork: fades out at its top and bottom edges, and from lg up (when it sits behind
-     the text) on its left edge too. On phones the fade is eased (extra steps between
-     transparent and black), so it blends into the blue without a visible band. */
+     the text) on its left edge too. On phones the top does not fade: the phone picture
+     already blends into the hero background (see .hero-bg). */
   .hero-art {
     --hero-art-fade: linear-gradient(
       to bottom,
-      transparent 0%,
-      rgb(0 0 0 / 0.25) 7%,
-      rgb(0 0 0 / 0.6) 14%,
-      rgb(0 0 0 / 0.9) 21%,
-      black 28%,
+      black 0%,
       black 72%,
       rgb(0 0 0 / 0.7) 84%,
       rgb(0 0 0 / 0.3) 93%,

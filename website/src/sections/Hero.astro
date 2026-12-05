@@ -1,5 +1,6 @@
 ---
 import heroImage from "../assets/weather_bg.jpg";
+import heroImagePhone from "../assets/weather_bg_phone.jpg";
 import Container from "../components/ui/Container.astro";
 import Button from "../components/ui/Button.astro";
 import Icon from "../components/ui/Icon.astro";
@@ -9,7 +10,7 @@ import { LINKS } from "../data/site";
 
 <section
   id="home"
-  class="relative isolate overflow-hidden pb-14 sm:pb-0 bg-gradient-to-b from-[#1f5492] via-[#586a82] via-[72%] to-page"
+  class="relative isolate overflow-hidden pb-14 sm:pb-0 hero-bg"
 >
   <Container class="pb-0 pt-32 sm:pb-8 sm:pt-[6.5rem] lg:pb-24">
     <div class="max-w-[34rem]">
@@ -17,7 +18,7 @@ import { LINKS } from "../data/site";
       <h1
         class="mt-6 text-[3rem] font-extrabold leading-[1.02] tracking-[-0.035em] text-white sm:text-[4.75rem]"
       >
-        Weather at a glance, <span class="text-white/60">right on your desktop.</span>
+        Weather at a glance, right on your desktop.
       </h1>
       <p class="mt-6 max-w-[32rem] text-[1.25rem] leading-[1.65] text-white/80">
         <span class="sm:hidden">
@@ -43,10 +44,19 @@ import { LINKS } from "../data/site";
   </Container>
 
   <!-- Phones: starts behind the buttons, so they sit on its left side. Small tablets: under the
-       buttons. From lg up: behind the text, fading into the blue on its left. -->
-  <img
-    src={heroImage.src}
-    alt=""
-    class="hero-art relative -z-10 -mt-40 block h-auto w-full object-cover object-[70%_50%] sm:mt-0 sm:h-80 lg:absolute lg:right-0 lg:top-14 lg:-z-10 lg:h-[calc(100%-3.5rem)] lg:w-[62%] lg:object-right"
-  />
+       buttons. From lg up: behind the text, fading into the blue on its left. The wrapper
+       disappears from lg up (contents), so the image is placed against the section.
+       The phone picture is the same artwork with extra sky on top, in the hero's own colour
+       (see .hero-bg), so its top edge has no visible line. The extra sky is 15.4% of the width
+       tall, which the negative margin takes back. -->
+  <div class="relative -z-10 mt-[calc(-10rem-15.4vw)] sm:mt-0 lg:contents">
+    <picture>
+      <source media="(min-width: 1024px)" srcset={heroImage.src} />
+      <img
+        src={heroImagePhone.src}
+        alt=""
+        class="hero-art block h-auto w-full object-cover object-[70%_50%] sm:h-80 lg:absolute lg:right-0 lg:top-14 lg:-z-10 lg:h-[calc(100%-3.5rem)] lg:w-[62%] lg:object-right"
+      />
+    </picture>
+  </div>
 </section>
