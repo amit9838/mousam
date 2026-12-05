@@ -1,0 +1,30 @@
+---
+// Counts visits with hitscounter.dev. The service counts every time this image is
+// requested, so it is loaded once per page view. It stays hidden: open the site with
+// ?visits (https://amit9838.github.io/mousam/?visits) to show the badge.
+// Local development is not counted.
+const COUNTER_URL =
+  "https://hitscounter.dev/api/hit?url=https%3A%2F%2Famit9838.github.io%2Fmousam%2F&label=Visits&icon=github&color=%23198754&message=&style=flat&tz=UTC";
+const countVisits = import.meta.env.PROD;
+---
+
+<footer
+  class="bg-black/80 text-neutral-400 h-24 flex items-center md:px-24 px-8 justify-between border-t border-white/5"
+>
+  <p class="text-sm">© 2026 Mousam App. All rights reserved.</p>
+  {countVisits && <img id="visit-counter" src={COUNTER_URL} alt="" aria-hidden="true" class="hidden" />}
+  <div class="flex gap-6">
+    <a href="https://github.com/amit9838/mousam" target="_blank" class="hover:text-white transition-colors">
+      <i class="fa-brands fa-github text-2xl"></i>
+    </a>
+  </div>
+</footer>
+
+<script>
+  const counter = document.getElementById("visit-counter");
+  if (counter && new URLSearchParams(window.location.search).has("visits")) {
+    counter.classList.remove("hidden");
+    counter.setAttribute("alt", "Visits");
+    counter.removeAttribute("aria-hidden");
+  }
+</script>

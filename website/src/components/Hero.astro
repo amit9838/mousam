@@ -1,0 +1,88 @@
+---
+import bg from "../assets/weather_bg.jpg";
+import Button from "./Button.astro";
+import { RELEASES_URL } from "../scripts/latestRelease.js";
+---
+
+<section id="home" class="relative blueprint-grid bg-zinc-900 overflow-hidden pt-20">
+  <!-- Background image, full width -->
+  <div
+    class="absolute inset-0 z-0"
+    style={`background-image: url(${bg.src}); background-position: right center; background-size: cover;`}
+  >
+  </div>
+
+  <!-- Dark gradient overlay for readability -->
+  <div class="absolute inset-0 z-0 bg-gradient-to-r from-zinc-950 via-zinc-950/70 to-transparent"></div>
+
+  <div class="relative z-10 blueprint-col-sidebar min-h-[500px] hidden md:flex border-white/5">
+    <div class="blueprint-marker -bottom-[3px] -right-[3px]"></div>
+  </div>
+
+  <div class="relative z-10 blueprint-col-content">
+    <div class="flex items-center min-h-[400px] md:min-h-[500px] py-12 md:py-20">
+      <div class="max-w-2xl text-center lg:text-left">
+        <a
+          id="release-badge"
+          href={RELEASES_URL}
+          target="_blank"
+          rel="noreferrer"
+          class="inline-flex items-center gap-3 px-3 py-1 rounded-full bg-sky-500/10 hover:bg-sky-500/20 border border-sky-500/20 text-sky-400 text-[10px] font-bold tracking-[0.2em] uppercase mb-6 transition-colors"
+        >
+          <span class="relative flex h-1.5 w-1.5">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"
+            ></span>
+            <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-sky-500"></span>
+          </span>
+          <span id="release-text">Mousam is out</span>
+        </a>
+
+        <h1 class="text-4xl md:text-6xl font-bold text-white mb-6 leading-[1.2] tracking-tight">
+          Elevate your <br class="hidden md:block" />
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#4d94a5] to-sky-600">weather</span> experience.
+        </h1>
+
+        <p class="text-base md:text-lg text-neutral-400 mb-10 max-w-lg leading-relaxed mx-auto lg:mx-0">
+          Displays real-time temperature, humidity, wind speed, UV index, pressure along with weather and AQI forecasts
+        </p>
+        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3">
+          <Button href="#installation" class="gap-2">
+            <i class="fa-solid fa-download" aria-hidden="true"></i>
+            Install Now
+          </Button>
+
+          <Button
+            href="https://github.com/amit9838/mousam"
+            target="_blank"
+            variant="secondary"
+            class="gap-2"
+          >
+            <i class="fa-brands fa-github" aria-hidden="true"></i>
+            View Source
+          </Button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { CACHE_MS, cachedRelease, fetchLatestRelease } from "../scripts/latestRelease.js";
+
+  // The badge shows the latest GitHub release. A version saved by an earlier visit is
+  // shown at once; "Mousam is out" stays if GitHub cannot be reached.
+  const badge = document.getElementById("release-badge") as HTMLAnchorElement;
+  const text = document.getElementById("release-text")!;
+
+  function show(release: { version: string; url: string }) {
+    badge.href = release.url;
+    text.textContent = `Mousam ${release.version} is out`;
+  }
+
+  const saved = cachedRelease();
+  if (saved) show(saved);
+  // Check once per page view, and only when the saved version is old
+  if (!saved || Date.now() - saved.time >= CACHE_MS) {
+    fetchLatestRelease().then((latest) => latest && show(latest));
+  }
+</script>

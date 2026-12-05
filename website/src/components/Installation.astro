@@ -1,0 +1,48 @@
+---
+import FlatpakInstallation from "./FlatpakInstallation.astro";
+import SnapInstallation from "./SnapInstallation.astro";
+
+const tabs = ["flatpak", "snap"];
+---
+
+<section id="installation" class="blueprint-grid bg-neutral-900/30">
+  <div class="blueprint-col-sidebar min-h-[300px]">
+    <div class="blueprint-marker -top-[3px] -right-[3px]"></div>
+  </div>
+
+  <div class="blueprint-col-content" data-tabs>
+    <h2 class="text-4xl font-bold tracking-tight text-white/90 mb-12">Installation</h2>
+    <div class="flex gap-10 mb-12 border-b border-white/5" role="tablist">
+      {
+        tabs.map((name, index) => (
+          <button
+            type="button"
+            role="tab"
+            data-tab={name}
+            aria-selected={index === 0 ? "true" : "false"}
+            class="group pb-4 px-1 font-bold text-sm tracking-widest uppercase transition-all duration-300 relative text-neutral-500 hover:text-neutral-300 aria-selected:text-sky-400"
+          >
+            {name}
+            <div class="absolute bottom-0 left-0 right-0 h-0.5 bg-sky-500 hidden group-aria-selected:block" />
+          </button>
+        ))
+      }
+    </div>
+
+    <div data-panel="flatpak"><FlatpakInstallation /></div>
+    <div data-panel="snap" hidden><SnapInstallation /></div>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-tabs]")!;
+  const tabs = root.querySelectorAll<HTMLButtonElement>("[data-tab]");
+  const panels = root.querySelectorAll<HTMLElement>("[data-panel]");
+
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      tabs.forEach((other) => other.setAttribute("aria-selected", String(other === tab)));
+      panels.forEach((panel) => (panel.hidden = panel.dataset.panel !== tab.dataset.tab));
+    });
+  });
+</script>

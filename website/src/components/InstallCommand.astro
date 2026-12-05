@@ -1,0 +1,46 @@
+---
+// A terminal command in a box, with a button that copies it.
+interface Props {
+  command: string;
+}
+
+const { command } = Astro.props;
+---
+
+<div
+  class="relative group overflow-hidden bg-zinc-950 border border-white/10 p-5 rounded-2xl flex items-center justify-between transition-all hover:border-white/20"
+>
+  <div class="flex items-center gap-4 overflow-hidden">
+    <i class="fa-solid fa-terminal text-neutral-600 text-sm"></i>
+    <code class="text-sky-400 font-mono text-sm overflow-x-auto whitespace-nowrap scrollbar-hide">
+      {command}
+    </code>
+  </div>
+  <div class="flex-shrink-0 ml-4">
+    <button
+      type="button"
+      data-copy={command}
+      aria-label="Copy command"
+      class="px-2 rounded py-[.1rem] text-neutral-300 hover:text-white"
+    >
+      <i class="fa-solid fa-copy"></i>
+    </button>
+  </div>
+</div>
+
+<script>
+  // One handler per page, however many commands there are
+  document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((button) => {
+    const icon = button.querySelector("i")!;
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy ?? "");
+      } catch (error) {
+        console.error("Failed to copy:", error);
+        return;
+      }
+      icon.className = "fa-solid fa-check text-green-500";
+      setTimeout(() => (icon.className = "fa-solid fa-copy"), 1500);
+    });
+  });
+</script>

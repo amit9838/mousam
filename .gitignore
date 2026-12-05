@@ -34,3 +34,6 @@ test*
 __pycache__/
 # Local plan documents
 *-plan.md
+
+# Astro generated types and cache (website)
+.astro/

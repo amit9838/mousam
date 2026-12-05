@@ -1,0 +1,101 @@
+---
+import logo from "../assets/mousam.svg";
+import Button from "./Button.astro";
+
+const MENU_ITEMS = ["home", "installation", "contribute", "about"];
+---
+
+<header class="fixed top-4 inset-x-0 z-[1000] px-4">
+  <nav
+    class="max-w-5xl mx-auto bg-zinc-900/70 backdrop-blur-xl border border-white/10 rounded-xl px-5 py-3 flex items-center justify-between shadow-[0_15px_40px_rgba(0,0,0,0.4)]"
+  >
+    <a href="#home" class="flex items-center gap-2 group">
+      <img src={logo.src} alt="logo" class="h-7 md:h-8 transition-transform group-hover:scale-110" />
+      <span class="text-lg md:text-xl font-bold tracking-tight">Mousam</span>
+    </a>
+
+    <!-- Desktop menu -->
+    <div class="hidden md:flex items-center gap-1">
+      {
+        MENU_ITEMS.map((item) => (
+          <a
+            href={`#${item}`}
+            class="px-4 py-1.5 text-xs font-semibold text-neutral-400 hover:text-white transition-colors rounded-lg hover:bg-white/5 uppercase tracking-widest"
+          >
+            {item}
+          </a>
+        ))
+      }
+      <div class="w-px h-5 bg-white/10 mx-3"></div>
+      <Button
+        href="https://github.com/amit9838/mousam"
+        target="_blank"
+        rel="noreferrer"
+        variant="white"
+        size="sm"
+        class="gap-2 px-4 py-1.5"
+      >
+        <i class="fa-brands fa-github text-sm"></i>
+        GitHub
+      </Button>
+    </div>
+
+    <!-- Mobile toggle -->
+    <button type="button" id="menu-open" aria-label="Open menu" class="md:hidden text-white p-2">
+      <i class="fa-solid fa-bars-staggered text-xl"></i>
+    </button>
+  </nav>
+
+  <!-- Mobile menu overlay -->
+  <div
+    id="mobile-menu"
+    class="hidden fixed inset-0 bg-zinc-950/90 backdrop-blur-2xl z-[1100] flex-col items-center justify-center p-8"
+  >
+    <button
+      type="button"
+      id="menu-close"
+      aria-label="Close menu"
+      class="absolute top-8 right-8 text-white p-4"
+    >
+      <i class="fa-solid fa-xmark text-3xl"></i>
+    </button>
+
+    <div class="flex flex-col items-center gap-8">
+      {
+        MENU_ITEMS.map((item) => (
+          <a
+            href={`#${item}`}
+            class="text-4xl font-bold text-white hover:text-sky-400 transition-colors uppercase"
+          >
+            {item}
+          </a>
+        ))
+      }
+      <Button
+        href="https://github.com/amit9838/mousam"
+        target="_blank"
+        rel="noreferrer"
+        variant="white"
+        size="lg"
+        class="mt-8 gap-3 px-12 py-4"
+      >
+        <i class="fa-brands fa-github text-2xl"></i>
+        GitHub
+      </Button>
+    </div>
+  </div>
+</header>
+
+<script>
+  const menu = document.getElementById("mobile-menu")!;
+
+  function setMenu(open: boolean) {
+    menu.classList.toggle("hidden", !open);
+    menu.classList.toggle("flex", open);
+  }
+
+  document.getElementById("menu-open")!.addEventListener("click", () => setMenu(true));
+  document.getElementById("menu-close")!.addEventListener("click", () => setMenu(false));
+  // Close the menu once a section is chosen
+  menu.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => setMenu(false)));
+</script>
