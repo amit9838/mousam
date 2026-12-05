@@ -1,13 +1,20 @@
 ---
-// A big number with a line of explanation (the slot) under it.
+// A big number with a line of explanation (the slot) under it, and an optional dim icon before the number.
+import Icon from "./ui/Icon.astro";
+
 interface Props {
   value: string;
+  icon?: string;
+  brand?: boolean;
 }
 
-const { value } = Astro.props;
+const { value, icon, brand = false } = Astro.props;
 ---
 
 <div>
-  <p class="text-[2.25rem] font-extrabold leading-none tracking-tight text-white sm:text-[2.75rem]">{value}</p>
+  <div class="flex items-center gap-3">
+    {icon && <Icon name={icon} brand={brand} class="text-[1.5rem] text-white/70 sm:text-[1.75rem]" />}
+    <p class="text-[2.25rem] font-extrabold leading-none tracking-tight text-white sm:text-[2.75rem]">{value}</p>
+  </div>
   <p class="mt-2 text-[1.0625rem] leading-relaxed text-muted"><slot /></p>
 </div>

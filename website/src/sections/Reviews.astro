@@ -13,12 +13,12 @@ const number = (value: number) => value.toLocaleString("en-US");
 ---
 
 <Section id="reviews" tone="band" compact class="border-b-0">
-  <SectionHeading title="Used and reviewed" />
+  <SectionHeading title="In the wild" />
 
   <div class="mt-8 grid gap-8 lg:grid-cols-[1fr_20rem] lg:gap-x-12">
     <figure>
-      <blockquote class="max-w-[34rem] text-[1.5rem] font-semibold leading-snug tracking-tight text-white sm:text-[1.75rem]">
-        <span class="text-white/50">{REVIEW.lead}</span>{" "}{REVIEW.quote}
+      <blockquote class="max-w-[34rem] text-[1.5rem] font-normal leading-snug tracking-tight text-white/85 sm:text-[1.75rem]">
+        {REVIEW.lead} {REVIEW.quote}
       </blockquote>
       <figcaption class="mt-4 text-[1.0625rem] text-muted">
         {REVIEW.author},{" "}
@@ -27,11 +27,11 @@ const number = (value: number) => value.toLocaleString("en-US");
     </figure>
 
     <div class="space-y-6 lg:border-l lg:border-white/10 lg:pl-12">
-      <Stat value={number(installs.total)}>
+      <Stat value={number(installs.total)} icon="download">
         installs on <TextLink href={LINKS.flathub}>Flathub</TextLink>
       </Stat>
       <div class="border-t border-white/10 pt-6">
-        <Stat value={DISTRO_COUNT}>Linux distributions package it, besides Flathub and Snap</Stat>
+        <Stat value={DISTRO_COUNT} icon="linux" brand>Linux distributions package it, besides Flathub and Snap</Stat>
       </div>
     </div>
   </div>
