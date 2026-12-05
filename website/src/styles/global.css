@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Adwaita Sans and Adwaita Mono, GNOME's fonts (SIL OFL 1.1, see fonts/LICENSE-OFL.txt).
+/* Adwaita Sans and Adwaita Mono, GNOME's fonts (SIL OFL 1.1, see public/fonts/LICENSE-OFL.txt).
    Latin subsets; Adwaita Sans is variable, so one file covers every weight. */
 @font-face {
   font-family: "Adwaita Sans";

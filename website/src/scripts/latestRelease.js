@@ -3,9 +3,8 @@
 const API_URL = "https://api.github.com/repos/amit9838/mousam/releases/latest";
 const CACHE_KEY = "mousam-latest-release";
 
-export const RELEASES_URL = "https://github.com/amit9838/mousam/releases";
 // GitHub allows 60 anonymous requests per hour for each IP address, so ask at most once an hour
-export const CACHE_MS = 60 * 60 * 1000;
+const CACHE_MS = 60 * 60 * 1000;
 
 // "v2.0.2" -> "2.0.2". Anything that does not look like a version is ignored.
 export function versionFromTag(tag) {

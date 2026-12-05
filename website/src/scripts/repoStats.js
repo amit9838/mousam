@@ -12,7 +12,6 @@ function isStats(value) {
     value &&
     Number.isInteger(value.stars) &&
     Number.isInteger(value.forks) &&
-    Number.isInteger(value.watchers) &&
     Number.isInteger(value.contributors) &&
     typeof value.pushedAt === "string" &&
     typeof value.time === "number"
@@ -20,7 +19,7 @@ function isStats(value) {
 }
 
 // The numbers saved by an earlier visit, however old, or null
-export function cachedRepoStats() {
+function cachedRepoStats() {
   try {
     const saved = JSON.parse(localStorage.getItem(CACHE_KEY));
     return isStats(saved) ? saved : null;
@@ -52,7 +51,6 @@ async function fetchRepoStats() {
     const stats = {
       stars: data.stargazers_count,
       forks: data.forks_count,
-      watchers: data.subscribers_count,
       contributors,
       pushedAt: data.pushed_at,
       time: Date.now(),
