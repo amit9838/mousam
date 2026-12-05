@@ -46,10 +46,23 @@
   }
 
   /* Hero artwork: fades out at its top and bottom edges, and from lg up (when it sits behind
-     the text) on its left edge too */
+     the text) on its left edge too. On phones the fade is eased (extra steps between
+     transparent and black), so it blends into the blue without a visible band. */
   .hero-art {
-    mask-image: linear-gradient(to bottom, transparent, black 3rem, black 85%, transparent);
-    -webkit-mask-image: linear-gradient(to bottom, transparent, black 3rem, black 85%, transparent);
+    --hero-art-fade: linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgb(0 0 0 / 0.25) 7%,
+      rgb(0 0 0 / 0.6) 14%,
+      rgb(0 0 0 / 0.9) 21%,
+      black 28%,
+      black 72%,
+      rgb(0 0 0 / 0.7) 84%,
+      rgb(0 0 0 / 0.3) 93%,
+      transparent 100%
+    );
+    mask-image: var(--hero-art-fade);
+    -webkit-mask-image: var(--hero-art-fade);
   }
 
   @media (min-width: 1024px) {
