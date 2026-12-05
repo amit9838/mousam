@@ -1,0 +1,13 @@
+---
+// A big number with a line of explanation (the slot) under it.
+interface Props {
+  value: string;
+}
+
+const { value } = Astro.props;
+---
+
+<div>
+  <p class="text-[2.25rem] font-extrabold leading-none tracking-tight text-white sm:text-[2.75rem]">{value}</p>
+  <p class="mt-2 text-[1.0625rem] leading-relaxed text-muted"><slot /></p>
+</div>

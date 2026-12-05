@@ -22,6 +22,9 @@ export const LINKS = {
   gpl: "https://www.gnu.org/licenses/gpl-3.0.html",
 };
 
+// The install numbers used when Flathub cannot be reached at build time (see flathub.ts)
+export const FLATHUB_FALLBACK = { total: 135129, lastMonth: 8941 };
+
 export const NAV_LINKS = [
   { label: "Features", href: "#features" },
   { label: "Install", href: "#install" },
@@ -145,3 +148,42 @@ export const AUTHOR = {
     { label: "X", icon: "x-twitter", href: "https://twitter.com/AMIT0539" },
   ],
 };
+
+// An entry without `href` shows as plain text.
+export const REVIEW = {
+  // The words before the quote are shown in a softer tone than the quote itself
+  lead: "Mousam is",
+  quote: "“more than a match for meteorological software made by the likes of Apple, Microsoft and Google.”",
+  author: "Joey Sneddon",
+  outlet: "OMG! Ubuntu",
+  href: "https://www.omgubuntu.co.uk/2024/10/mousam-modern-weather-app-for-linux",
+};
+
+export const DISTRO_COUNT = "10+";
+
+export const FEATURED = [
+  {
+    icon: "youtube",
+    brand: true,
+    title: "The Mousam Weather App For Linux",
+    meta: "Video by DistroTube, July 2026",
+    href: "https://www.youtube.com/watch?v=-IQ75MwPS0M",
+  },
+  {
+    icon: "newspaper",
+    brand: false,
+    title: "Mousam – weather at a glance",
+    meta: "Review by LinuxLinks, November 2024",
+    href: "https://www.linuxlinks.com/mousam-weather-python/",
+  },
+  {
+    icon: "newspaper",
+    brand: false,
+    title: "Mousam is the Ultimate Weather App for Linux Desktop",
+    meta: "Article by OMG! Ubuntu, October 2024",
+    href: "https://www.omgubuntu.co.uk/2024/10/mousam-modern-weather-app-for-linux",
+  },
+];
+
+export const AI_OVERVIEW =
+  "Google's AI Overview says Mousam is one of the best all-around weather apps for Linux. AI answers vary between people and over time.";

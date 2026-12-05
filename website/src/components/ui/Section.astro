@@ -7,6 +7,7 @@
  *   neighbouring sections that share a background
  * - flush: no side padding or content column, for a full-width scroller inside
  * - tightTop: less space above, for a section that follows the hero
+ * - compact: less space above and below, for a short section
  */
 interface Props {
   id?: string;
@@ -14,10 +15,11 @@ interface Props {
   divider?: boolean;
   flush?: boolean;
   tightTop?: boolean;
+  compact?: boolean;
   class?: string;
 }
 
-const { id, tone = "page", divider = false, flush = false, tightTop = false, class: className = "" } = Astro.props;
+const { id, tone = "page", divider = false, flush = false, tightTop = false, compact = false, class: className = "" } = Astro.props;
 ---
 
 <section
@@ -34,7 +36,7 @@ const { id, tone = "page", divider = false, flush = false, tightTop = false, cla
       </div>
     ) : (
       <div class="mx-auto w-full max-w-[70rem] px-6">
-        <div class:list={[tightTop ? "pb-16 pt-8 sm:pb-28 sm:pt-12" : "py-16 sm:py-28", divider && "border-t border-white/10"]}>
+        <div class:list={[tightTop ? "pb-16 pt-8 sm:pb-28 sm:pt-12" : compact ? "py-12 sm:py-16" : "py-16 sm:py-28", divider && "border-t border-white/10"]}>
           <slot />
         </div>
       </div>
