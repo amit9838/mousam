@@ -65,6 +65,26 @@
     }
   }
 
+  /* The two support buttons (Button variants "coffee" and "sponsor"): white text on a soft
+     tint of Buy Me a Coffee's yellow and GitHub Sponsors' pink */
+  .btn-coffee {
+    background-color: rgb(255 221 0 / 0.15);
+    color: #fff;
+  }
+
+  .btn-coffee:hover {
+    background-color: rgb(255 221 0 / 0.25);
+  }
+
+  .btn-sponsor {
+    background-color: rgb(191 57 137 / 0.25);
+    color: #fff;
+  }
+
+  .btn-sponsor:hover {
+    background-color: rgb(191 57 137 / 0.4);
+  }
+
   .scrollbar-none {
     scrollbar-width: none;
   }

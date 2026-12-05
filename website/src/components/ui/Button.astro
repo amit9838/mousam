@@ -4,7 +4,7 @@
  *
  * - variant: "primary" (blue), "secondary" (translucent, for coloured backgrounds),
  *   "subtle" (translucent on dark pages, e.g. the GitHub pill),
- *   "coffee" and "sponsor" (subtle, tinted with Buy Me a Coffee's yellow and GitHub Sponsors' pink)
+ *   "coffee" and "sponsor" (soft tints of Buy Me a Coffee's yellow and GitHub Sponsors' pink, see global.css)
  * - size: "md" (labelled) or "icon" (round, for one icon)
  * Any other attribute (target, rel, id, aria-label, ...) goes to the element.
  */
@@ -22,8 +22,8 @@ const variants = {
   primary: "bg-accent text-white hover:bg-[#3584e4]",
   secondary: "bg-white/15 text-white hover:bg-white/25",
   subtle: "bg-white/10 text-white hover:bg-white/20",
-  coffee: "bg-[#ffdd00]/15 text-white hover:bg-[#ffdd00]/25",
-  sponsor: "bg-[#bf3989]/25 text-white hover:bg-[#bf3989]/40",
+  coffee: "btn-coffee",
+  sponsor: "btn-sponsor",
 };
 const sizes = {
   md: "h-11 gap-2 px-5 text-[0.9375rem]",
