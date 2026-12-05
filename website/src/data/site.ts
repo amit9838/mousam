@@ -11,6 +11,7 @@ export const LINKS = {
   overviewRules: `${REPO_URL}/blob/master/docs/overview-rules.md`,
   readmeBuild: `${REPO_URL}#build`,
   readmePrivacy: `${REPO_URL}#privacy`,
+  docs: "https://amit9838.github.io/mousam-docs/",
   contributionGuide: `${REPO_URL}/blob/master/CONTRIBUTION_GUIDE.md`,
   contributors: `${REPO_URL}/graphs/contributors`,
   flathub: "https://flathub.org/apps/io.github.amit9838.mousam",
@@ -55,6 +56,7 @@ export const NAV_LINKS = [
 
 export const FOOTER_LINKS = [
   { label: "Source code", href: LINKS.repo },
+  { label: "Developer docs", href: LINKS.docs },
   { label: "Releases", href: LINKS.releases },
   { label: "Report a bug", href: LINKS.issues },
 ];
@@ -150,6 +152,12 @@ export const HELP = [
     title: "Write code",
     text: "Mousam is Python and GTK 4. The guide explains how to get started.",
     href: LINKS.contributionGuide,
+  },
+  {
+    icon: "book",
+    title: "Read the developer docs",
+    text: "Documentation for people working on Mousam's code.",
+    href: LINKS.docs,
   },
   {
     icon: "bug",
