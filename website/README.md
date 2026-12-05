@@ -19,3 +19,10 @@ Build to `dist/` and preview it
 
 Deploy to gh-pages
 > npm run deploy  (only collaborators can deploy)
+
+#### Branding and SEO
+
+ - The page title, description and social-card text are in `SITE` in `src/data/site.ts`; `src/layouts/Layout.astro` turns them into the meta tags, Open Graph and Twitter cards and structured data.
+ - `src/assets/mousam.svg` is a copy of the app icon (`data/icons/hicolor/scalable/apps/io.github.amit9838.mousam.svg`). The PNG icons in `public/` are made from it, and `public/og-image.jpg` (1200x630) is the link-preview image.
+ - `public/sitemap.xml` lists the page. Search engines only read `robots.txt` from a domain's root, so a project site on GitHub Pages has none; submit the sitemap in Search Console instead.
+

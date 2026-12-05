@@ -25,6 +25,17 @@ export const LINKS = {
 // The install numbers used when Flathub cannot be reached at build time (see flathub.ts)
 export const FLATHUB_FALLBACK = { total: 135129 };
 
+// How the page presents itself to search engines, browsers and link previews (see Layout.astro)
+export const SITE = {
+  name: "Mousam",
+  title: "Mousam – a free weather app for Linux",
+  description:
+    "Mousam is a free, open-source weather app for Linux, built with GTK 4 and libadwaita. Forecasts, air quality and a one-line overview of the next few hours. On Flathub and the Snap Store.",
+  themeColor: "#1f5492",
+  imageAlt: "A low-poly landscape with a sun, rain clouds and a river, the artwork of the Mousam weather app",
+  twitter: "@AMIT0539",
+};
+
 export const NAV_LINKS = [
   { label: "Features", href: "#features" },
   { label: "Install", href: "#install" },
