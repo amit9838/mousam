@@ -1,6 +1,6 @@
 // What the page says and links to, kept apart from the components that show it.
 
-export const REPO_URL = "https://github.com/amit9838/mousam";
+const REPO_URL = "https://github.com/amit9838/mousam";
 export const RELEASES_URL = `${REPO_URL}/releases`;
 const SCREENSHOTS_URL = "https://raw.githubusercontent.com/amit9838/mousam/master/docs/screenshots";
 

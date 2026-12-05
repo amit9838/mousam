@@ -1,11 +1,30 @@
-// Numbers about the Mousam repository, read from the GitHub API and kept for an hour in
-// localStorage (GitHub allows 60 anonymous requests per hour for each IP address).
-const API_URL = "https://api.github.com/repos/amit9838/mousam";
-const CONTRIBUTORS_URL = `${API_URL}/contributors?per_page=1`;
-const CACHE_KEY = "mousam-repo-stats";
-const CACHE_MS = 60 * 60 * 1000;
+// Numbers about the Mousam repository, read from the GitHub API.
+import { GITHUB_API, GITHUB_HEADERS, githubLoader } from "./githubCache.js";
 
-let pending = null;
+// GitHub has no contributor count. With one contributor per page, the number of the last
+// page (in the Link header) is the count; without a Link header the list is the whole answer.
+async function fetchContributorCount() {
+  const response = await fetch(`${GITHUB_API}/contributors?per_page=1`, { headers: GITHUB_HEADERS });
+  if (!response.ok) return null;
+  const lastPage = response.headers.get("Link")?.match(/[?&]page=(\d+)>; rel="last"/);
+  if (lastPage) return Number(lastPage[1]);
+  return (await response.json()).length;
+}
+
+async function fetchRepoStats() {
+  const [response, contributors] = await Promise.all([
+    fetch(GITHUB_API, { headers: GITHUB_HEADERS }),
+    fetchContributorCount(),
+  ]);
+  if (!response.ok) return null;
+  const data = await response.json();
+  return {
+    stars: data.stargazers_count,
+    forks: data.forks_count,
+    contributors,
+    pushedAt: data.pushed_at,
+  };
+}
 
 function isStats(value) {
   return (
@@ -18,63 +37,12 @@ function isStats(value) {
   );
 }
 
-// The numbers saved by an earlier visit, however old, or null
-function cachedRepoStats() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(CACHE_KEY));
-    return isStats(saved) ? saved : null;
-  } catch {
-    return null;
-  }
-}
-
-const HEADERS = { Accept: "application/vnd.github+json" };
-
-// GitHub has no contributor count. With one contributor per page, the number of the last
-// page (in the Link header) is the count; without a Link header the list is the whole answer.
-async function fetchContributorCount() {
-  const response = await fetch(CONTRIBUTORS_URL, { headers: HEADERS });
-  if (!response.ok) return null;
-  const lastPage = response.headers.get("Link")?.match(/[?&]page=(\d+)>; rel="last"/);
-  if (lastPage) return Number(lastPage[1]);
-  return (await response.json()).length;
-}
-
-async function fetchRepoStats() {
-  try {
-    const [response, contributors] = await Promise.all([
-      fetch(API_URL, { headers: HEADERS }),
-      fetchContributorCount(),
-    ]);
-    if (!response.ok) return null;
-    const data = await response.json();
-    const stats = {
-      stars: data.stargazers_count,
-      forks: data.forks_count,
-      contributors,
-      pushedAt: data.pushed_at,
-      time: Date.now(),
-    };
-    if (!isStats(stats)) return null;
-    try {
-      localStorage.setItem(CACHE_KEY, JSON.stringify(stats));
-    } catch {
-      // Storage can be unavailable (private browsing); the answer is just not kept
-    }
-    return stats;
-  } catch {
-    return null;
-  }
-}
-
-// The current numbers, or null when they cannot be read. Fresh saved numbers are used
-// without a request, and everything on the page that asks shares one request.
-export function loadRepoStats() {
-  const saved = cachedRepoStats();
-  if (saved && Date.now() - saved.time < CACHE_MS) return Promise.resolve(saved);
-  pending ??= fetchRepoStats().then((stats) => stats ?? saved);
-  return pending;
-}
+// The current numbers, or null when they cannot be read
+export const loadRepoStats = githubLoader({
+  key: "mousam-repo-stats",
+  isValid: isStats,
+  fetchFresh: fetchRepoStats,
+}).load;
 
 // 950 -> "950", 1234 -> "1.2k"
 export function formatCount(count) {

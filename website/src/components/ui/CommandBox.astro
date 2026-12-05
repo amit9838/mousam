@@ -29,9 +29,8 @@ const { command } = Astro.props;
     button.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(button.dataset.copy ?? "");
-      } catch (error) {
-        console.error("Failed to copy:", error);
-        return;
+      } catch {
+        return; // Clipboard access can be refused; the icon just stays as it is
       }
       icon.className = "fa-solid fa-check text-green-400";
       setTimeout(() => (icon.className = "fa-solid fa-copy"), 1500);
