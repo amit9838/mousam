@@ -20,6 +20,8 @@ Build to `dist/` and preview it
 Deploy to gh-pages
 > npm run deploy  (only collaborators can deploy)
 
+GitHub Pages runs Jekyll, which skips folders that start with an underscore, so `astro.config.mjs` puts the built files in `assets/` instead of Astro's default `_astro/`.
+
 #### Branding and SEO
 
  - The page title, description and social-card text are in `SITE` in `src/data/site.ts`; `src/layouts/Layout.astro` turns them into the meta tags, Open Graph and Twitter cards and structured data.
