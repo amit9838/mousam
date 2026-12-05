@@ -1,5 +1,7 @@
 ---
-// One screenshot with its caption, as a slide of the Showcase scroller.
+// One screenshot with its caption, as a slide of the Showcase scroller. From sm up the picture sits in
+// a box of fixed height; on phones the box takes the picture's own height, so no empty space shows
+// above and below it.
 import Card from "./ui/Card.astro";
 
 interface Props {
@@ -12,12 +14,12 @@ const { title, text, src } = Astro.props;
 ---
 
 <figure data-slide class="w-[min(34rem,85vw)] shrink-0 snap-start">
-  <Card class="grid h-[25.5rem] place-items-center overflow-hidden border-0 bg-transparent">
+  <Card class="grid place-items-center overflow-hidden border-0 bg-transparent sm:h-[25.5rem]">
     <img
       src={src}
       alt={`${title} – Mousam weather app for Linux`}
       loading="lazy"
-      class="h-full w-full object-contain"
+      class="h-auto w-full object-contain sm:h-full"
     />
   </Card>
   <figcaption class="mt-5">
