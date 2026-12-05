@@ -1,0 +1,135 @@
+---
+import Card from "./ui/Card.astro";
+import Button from "./ui/Button.astro";
+import Icon from "./ui/Icon.astro";
+import TextLink from "./ui/TextLink.astro";
+import CountButton from "./CountButton.astro";
+import bmcLogo from "../assets/brands/buymeacoffee.svg";
+import { LINKS } from "../data/site";
+import { latestReleaseNotes } from "../data/release";
+
+interface Props {
+  class?: string;
+}
+
+const { class: className = "" } = Astro.props;
+
+// How many of the release's changes to list before "Read all"
+const SHOWN_CHANGES = 4;
+const release = latestReleaseNotes();
+const releasedOn = new Date(`${release.date}T00:00:00Z`).toLocaleDateString("en-GB", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC",
+});
+---
+
+<Card class:list={["overflow-hidden", className]} data-repo-stats>
+  <div class="flex flex-col gap-6 border-b border-white/5 px-6 py-6 sm:px-10 sm:py-8 md:flex-row md:items-center md:justify-between">
+    <div>
+      <h3 class="text-2xl font-bold text-white">Mousam on GitHub</h3>
+      <p class="mt-2 text-[1.0625rem] text-muted">Developed in the open. A star helps other people find it.</p>
+    </div>
+    <div class="flex flex-wrap gap-3">
+      <CountButton href={LINKS.repo} icon="star" label="Star" stat="stars" primary />
+      <CountButton href={`${LINKS.repo}/fork`} icon="code-fork" label="Fork" stat="forks" />
+    </div>
+  </div>
+
+  <div class="grid lg:grid-cols-[1fr_24rem]">
+    <div class="px-6 py-6 sm:px-10 sm:py-8">
+      <h4 class="text-[1.375rem] font-bold text-white">What's new in {release.version}</h4>
+      <p class="mt-2 text-base text-muted" data-released={release.date}>Released on {releasedOn}</p>
+
+      <p class="mt-6 text-[1.0625rem] font-semibold text-white">{release.title}</p>
+      <ul class="mt-4 space-y-3 text-[1.0625rem] leading-relaxed text-muted">
+        {
+          release.changes.slice(0, SHOWN_CHANGES).map((change) => (
+            <li class="flex gap-3">
+              <span class="mt-[0.7rem] size-1.5 shrink-0 rounded-full bg-link" aria-hidden="true" />
+              <span>{change}</span>
+            </li>
+          ))
+        }
+      </ul>
+
+      <p class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-[1.0625rem]">
+        <TextLink href={`${LINKS.releases}/tag/v${release.version}`}>
+          See full changelog
+        </TextLink>
+        <TextLink href={LINKS.releases}>All releases</TextLink>
+      </p>
+    </div>
+
+    <div class="flex flex-col border-t border-white/5 px-6 py-6 sm:px-10 sm:py-8 lg:border-l lg:border-t-0">
+      <ul class="space-y-4 text-[1.0625rem] text-muted">
+        <li class="flex items-center gap-3">
+          <Icon name="users" class="w-5 text-center text-link" />
+          <a href={LINKS.contributors} class="transition-colors hover:text-white">
+            <strong data-stat="contributors" class="font-semibold text-white">–</strong> contributors
+          </a>
+        </li>
+        <li class="flex items-center gap-3">
+          <Icon name="clock-rotate-left" class="w-5 text-center text-link" />
+          <span>Last commit <strong data-stat="updated" class="font-semibold text-white">–</strong></span>
+        </li>
+        <li class="flex items-center gap-3">
+          <Icon name="scale-balanced" class="w-5 text-center text-link" />
+          <TextLink href={LINKS.gpl}>GPL-3.0-or-later</TextLink>
+        </li>
+        <li class="flex items-center gap-3">
+          <Icon name="code" class="w-5 text-center text-link" />
+          <span>Python, GTK 4 and libadwaita</span>
+        </li>
+      </ul>
+
+      <div class="mt-10 lg:mt-auto lg:pt-10">
+        <p class="text-[1.0625rem] leading-relaxed text-muted">
+          Mousam is free. If it helps you, you can support its work.
+        </p>
+        <div class="mt-5 flex flex-col items-start gap-3">
+          <Button href={LINKS.sponsors} target="_blank" rel="noreferrer" variant="sponsor">
+            <Icon name="heart" class="text-[#db61a2]" />
+            Sponsor on GitHub
+          </Button>
+          <Button href={LINKS.coffee} target="_blank" rel="noreferrer" variant="coffee">
+            <img src={bmcLogo.src} alt="" class="size-5" />
+            Buy me a coffee
+          </Button>
+        </div>
+      </div>
+    </div>
+  </div>
+</Card>
+
+<script>
+  import { formatAgo, formatCount, loadRepoStats } from "../scripts/repoStats.js";
+
+  // The numbers stay "–" if GitHub cannot be reached; the links work either way.
+  const card = document.querySelector<HTMLElement>("[data-repo-stats]")!;
+
+  function set(stat: string, text: string) {
+    card.querySelector(`[data-stat="${stat}"]`)!.textContent = text;
+  }
+
+  // "Released on 25 November 2026" becomes "Released 10 days ago, on 25 November 2026"
+  const released = card.querySelector<HTMLElement>("[data-released]")!;
+  released.textContent = released.textContent!.replace(
+    "Released on",
+    `Released ${formatAgo(released.dataset.released!)}, on`,
+  );
+
+  // Both buttons show a count, so every `data-stat` of a kind is set
+  function setAll(stat: string, text: string) {
+    card.querySelectorAll(`[data-stat="${stat}"]`).forEach((el) => (el.textContent = text));
+  }
+
+  loadRepoStats().then((stats) => {
+    if (!stats) return;
+    setAll("stars", formatCount(stats.stars));
+    setAll("forks", formatCount(stats.forks));
+    set("contributors", formatCount(stats.contributors));
+    set("updated", formatAgo(stats.pushedAt));
+  });
+</script>

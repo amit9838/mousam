@@ -33,6 +33,10 @@ const { class: className = "" } = Astro.props;
         <Button href={LINKS.repo} variant="subtle" class="h-10 px-4">
           <Icon name="github" brand />
           GitHub
+          <span data-stars class="ml-1 hidden items-center gap-1.5 border-l border-white/20 pl-3 text-white/80">
+            <Icon name="star" class="text-xs text-yellow-300" />
+            <span data-stars-count></span>
+          </span>
         </Button>
       </div>
       <button
@@ -68,6 +72,21 @@ const { class: className = "" } = Astro.props;
 </header>
 
 <script>
+  import { cachedRepoStats, formatCount, loadRepoStats } from "../scripts/repoStats.js";
+
+  // The count appears once it is known; nothing is shown if GitHub cannot be reached.
+  const badge = document.querySelector<HTMLElement>("[data-stars]")!;
+  const count = badge.querySelector("[data-stars-count]")!;
+
+  function show(stats: { stars: number }) {
+    count.textContent = formatCount(stats.stars);
+    badge.classList.replace("hidden", "flex");
+  }
+
+  const saved = cachedRepoStats();
+  if (saved) show(saved);
+  loadRepoStats().then((stats) => stats && show(stats));
+
   // The phone menu opens with its button and closes once a link is chosen
   const menuButton = document.querySelector<HTMLButtonElement>("[data-menu-button]")!;
   const menu = document.getElementById("mobile-menu")!;

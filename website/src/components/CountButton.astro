@@ -1,0 +1,33 @@
+---
+/**
+ * A link button with a count on its right, like GitHub's Star and Fork buttons.
+ * The count is filled in by a script, found by `stat`; it reads "–" until it is known.
+ */
+import Icon from "./ui/Icon.astro";
+
+interface Props {
+  href: string;
+  icon: string;
+  label: string;
+  stat: string;
+  primary?: boolean;
+}
+
+const { href, icon, label, stat, primary = false } = Astro.props;
+---
+
+<a
+  href={href}
+  target="_blank"
+  rel="noreferrer"
+  class:list={[
+    "inline-flex h-11 overflow-hidden rounded-full text-[0.9375rem] font-semibold text-white transition-colors",
+    primary ? "bg-accent hover:bg-[#3584e4]" : "bg-white/10 hover:bg-white/20",
+  ]}
+>
+  <span class="flex items-center gap-2 px-5">
+    <Icon name={icon} class="text-sm" />
+    {label}
+  </span>
+  <span data-stat={stat} class="flex min-w-12 items-center justify-center border-l border-white/15 bg-black/15 px-4">–</span>
+</a>
