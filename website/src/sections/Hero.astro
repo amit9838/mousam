@@ -10,9 +10,10 @@ import { LINKS } from "../data/site";
 
 <section
   id="home"
-  class="relative isolate overflow-hidden pb-14 sm:pb-0 hero-bg"
+  class="hero-bg relative isolate h-[48rem] overflow-hidden sm:h-[52rem] lg:h-auto"
 >
-  <Container class="pb-0 pt-32 sm:pb-8 sm:pt-[6.5rem] lg:pb-24">
+  <!-- Below lg the section has a fixed height; the text and buttons sit together at the top -->
+  <Container class="pb-16 pt-[6.5rem] lg:pb-24">
     <div class="max-w-[34rem]">
       <ReleaseBadge />
       <h1
@@ -30,7 +31,7 @@ import { LINKS } from "../data/site";
           forecasts and air quality, and sums up the next few hours in one sentence.
         </span>
       </p>
-      <div class="mt-[4.5rem] flex flex-col items-start gap-3 sm:mt-9 sm:flex-row">
+      <div class="mt-9 flex flex-wrap items-center gap-3">
         <Button href="#install">
           <Icon name="download" />
           Install
@@ -43,20 +44,19 @@ import { LINKS } from "../data/site";
     </div>
   </Container>
 
-  <!-- Phones: starts behind the buttons, so they sit on its left side. Small tablets: under the
-       buttons. From lg up: behind the text, fading into the blue on its left. The wrapper
-       disappears from lg up (contents), so the image is placed against the section.
-       The phone picture is the same artwork with extra sky on top, in the hero's own colour
-       (see .hero-bg), so its top edge has no visible line. The extra sky is 15.4% of the width
-       tall, which the negative margin takes back. -->
-  <div class="relative -z-10 mt-[calc(-10rem-15.4vw)] sm:mt-0 lg:contents">
-    <picture>
-      <source media="(min-width: 1024px)" srcset={heroImage.src} />
-      <img
-        src={heroImagePhone.src}
-        alt=""
-        class="hero-art block h-auto w-full object-cover object-[70%_50%] sm:h-80 lg:absolute lg:right-0 lg:top-14 lg:-z-10 lg:h-[calc(100%-3.5rem)] lg:w-[62%] lg:object-right"
-      />
-    </picture>
-  </div>
+  <!-- Behind the text. Below lg: the wide picture in the lower right of the section (which has a fixed
+       height), with the hero background around it. On phones it is 166.7% as wide as the screen
+       and pushed 12% past the right edge, so some of its right side is hidden. Its top 21.5% is plain sky that fades
+       in (see .hero-art), so there is no edge. From lg up: the original picture on the right
+       62%, fading into the blue on its left. -->
+  <picture>
+    <source media="(min-width: 1024px)" srcset={heroImage.src} />
+    <img
+      src={heroImagePhone.src}
+      alt=""
+      class="hero-art absolute -right-[12%] bottom-0 -z-10 block h-auto w-[166.7%] max-w-none sm:right-0 sm:w-full lg:bottom-auto lg:right-0 lg:top-14 lg:h-[calc(100%-3.5rem)] lg:w-[62%] lg:max-w-full lg:object-cover lg:object-right"
+    />
+  </picture>
+  <!-- Below lg: darkens the picture where the text is, so the text stays readable over it -->
+  <div aria-hidden="true" class="hero-shade absolute inset-0 -z-10 lg:hidden"></div>
 </section>

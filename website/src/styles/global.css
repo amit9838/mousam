@@ -45,33 +45,53 @@
     scroll-padding-inline-start: max(1.5rem, calc((100vw - 70rem) / 2 + 1.5rem));
   }
 
-  /* The hero's background. On phones it holds one flat slate (#364559) behind the artwork, the
-     colour the phone picture starts with, so the picture's top edge has no line. From lg up the
-     artwork sits on the right and the background is the blue-grey gradient. */
+  /* The hero's background */
   .hero-bg {
-    background-image: linear-gradient(to bottom, #1f5492, #364559 50%, #364559 72%, #1e2027);
+    background-image: linear-gradient(to bottom, #1f5492, #586a82 72%, #1e2027);
   }
 
-  @media (min-width: 1024px) {
-    .hero-bg {
-      background-image: linear-gradient(to bottom, #1f5492, #586a82 72%, #1e2027);
-    }
+  /* A dark layer over the hero artwork on phones, under the text: strongest at the top and on
+     the left, where the text is, and gone at the bottom, where the picture is shown whole. */
+  .hero-shade {
+    background-image:
+      linear-gradient(to right, rgb(22 36 60 / 0.55), transparent 75%),
+      linear-gradient(to bottom, rgb(22 36 60 / 0.6), rgb(22 36 60 / 0.5) 45%, transparent 80%);
   }
 
-  /* Hero artwork: fades out at its top and bottom edges, and from lg up (when it sits behind
-     the text) on its left edge too. On phones the top does not fade: the phone picture
-     already blends into the hero background (see .hero-bg). */
+  /* Hero artwork, behind the text. Below lg it fades in over the plain sky at the top of the
+     phone picture (its top 21.5%), out at the bottom, and (on phones, where only its right part
+     shows) in from the left. From lg up it fades towards the text on its left instead. */
   .hero-art {
-    --hero-art-fade: linear-gradient(
-      to bottom,
-      black 0%,
-      black 72%,
-      rgb(0 0 0 / 0.7) 84%,
-      rgb(0 0 0 / 0.3) 93%,
-      transparent 100%
-    );
-    mask-image: var(--hero-art-fade);
-    -webkit-mask-image: var(--hero-art-fade);
+    mask-image:
+      linear-gradient(to right, transparent, black 30%),
+      linear-gradient(
+        to bottom,
+        transparent,
+        rgb(0 0 0 / 0.15) 5%,
+        rgb(0 0 0 / 0.5) 11%,
+        rgb(0 0 0 / 0.85) 17%,
+        black 21.5%,
+        black 72%,
+        rgb(0 0 0 / 0.7) 84%,
+        rgb(0 0 0 / 0.3) 93%,
+        transparent
+      );
+    mask-composite: intersect;
+    -webkit-mask-image:
+      linear-gradient(to right, transparent, black 30%),
+      linear-gradient(
+        to bottom,
+        transparent,
+        rgb(0 0 0 / 0.15) 5%,
+        rgb(0 0 0 / 0.5) 11%,
+        rgb(0 0 0 / 0.85) 17%,
+        black 21.5%,
+        black 72%,
+        rgb(0 0 0 / 0.7) 84%,
+        rgb(0 0 0 / 0.3) 93%,
+        transparent
+      );
+    -webkit-mask-composite: source-in;
   }
 
   @media (min-width: 1024px) {

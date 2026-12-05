@@ -2,7 +2,7 @@
 /**
  * A pill button. With `href` it is a link, without it a <button>.
  *
- * - variant: "primary" (blue), "secondary" (translucent, for coloured backgrounds),
+ * - variant: "primary" (blue), "secondary" (frosted glass, for coloured backgrounds and pictures),
  *   "subtle" (translucent on dark pages, e.g. the GitHub pill),
  *   "coffee" and "sponsor" (soft tints of Buy Me a Coffee's yellow and GitHub Sponsors' pink, see global.css)
  * - size: "md" (labelled) or "icon" (round, for one icon)
@@ -20,7 +20,8 @@ const { href, variant = "primary", size = "md", class: className = "", ...attrs 
 
 const variants = {
   primary: "bg-accent text-white hover:bg-[#3584e4]",
-  secondary: "bg-white/15 text-white hover:bg-white/25",
+  secondary:
+    "border border-white/20 bg-white/10 text-white backdrop-blur-md backdrop-saturate-150 hover:bg-white/20",
   subtle: "bg-white/10 text-white hover:bg-white/20",
   coffee: "btn-coffee",
   sponsor: "btn-sponsor",
