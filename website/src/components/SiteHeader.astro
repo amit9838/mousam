@@ -1,0 +1,83 @@
+---
+import logo from "../assets/mousam.svg";
+import Container from "./ui/Container.astro";
+import Button from "./ui/Button.astro";
+import Icon from "./ui/Icon.astro";
+import { LINKS, NAV_LINKS } from "../data/site";
+
+interface Props {
+  class?: string;
+}
+
+const { class: className = "" } = Astro.props;
+---
+
+<header class:list={["z-20", className]}>
+  <Container class="flex h-[3.75rem] items-center justify-between">
+    <a href="#home" class="flex items-center gap-3 text-[1.0625rem] font-bold">
+      <img src={logo.src} alt="" class="size-7" />
+      Mousam
+    </a>
+    <nav class="flex items-center gap-1 text-base sm:gap-2" aria-label="Main">
+      {
+        NAV_LINKS.map((link) => (
+          <a
+            href={link.href}
+            class="hidden rounded-full px-3 py-2 text-white/85 transition-colors hover:text-white sm:block"
+          >
+            {link.label}
+          </a>
+        ))
+      }
+      <div class="hidden sm:block">
+        <Button href={LINKS.repo} variant="subtle" class="h-10 px-4">
+          <Icon name="github" brand />
+          GitHub
+        </Button>
+      </div>
+      <button
+        type="button"
+        data-menu-button
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Menu"
+        class="grid size-10 place-items-center rounded-full text-lg text-white transition-colors hover:bg-white/10 sm:hidden"
+      >
+        <Icon name="bars" />
+      </button>
+    </nav>
+  </Container>
+
+  <!-- Phones: the links, in a panel under the header -->
+  <div
+    id="mobile-menu"
+    class="absolute inset-x-4 top-full hidden flex-col gap-1 rounded-2xl border border-white/10 bg-page/95 p-3 shadow-xl backdrop-blur sm:hidden"
+  >
+    {
+      NAV_LINKS.map((link) => (
+        <a href={link.href} class="rounded-xl px-4 py-3 text-base text-white/90 hover:bg-white/10">
+          {link.label}
+        </a>
+      ))
+    }
+    <a href={LINKS.repo} class="flex items-center gap-2 rounded-xl px-4 py-3 text-base text-white/90 hover:bg-white/10">
+      <Icon name="github" brand />
+      GitHub
+    </a>
+  </div>
+</header>
+
+<script>
+  // The phone menu opens with its button and closes once a link is chosen
+  const menuButton = document.querySelector<HTMLButtonElement>("[data-menu-button]")!;
+  const menu = document.getElementById("mobile-menu")!;
+
+  function setMenu(open: boolean) {
+    menu.classList.toggle("hidden", !open);
+    menu.classList.toggle("flex", open);
+    menuButton.setAttribute("aria-expanded", String(open));
+  }
+
+  menuButton.addEventListener("click", () => setMenu(menu.classList.contains("hidden")));
+  menu.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => setMenu(false)));
+</script>

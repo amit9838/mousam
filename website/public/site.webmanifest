@@ -1,0 +1,14 @@
+{
+  "name": "Mousam",
+  "short_name": "Mousam",
+  "description": "Weather at a glance, a free weather app for Linux",
+  "start_url": "/mousam/",
+  "scope": "/mousam/",
+  "display": "browser",
+  "theme_color": "#1f5492",
+  "background_color": "#1e2027",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

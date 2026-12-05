@@ -1,0 +1,15 @@
+---
+// A step of an InstallCard: a short title, then what to do (the slot).
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<div>
+  <h4 class="text-[1.0625rem] font-semibold text-white">{title}</h4>
+  <div class="mt-2 text-[1.0625rem] leading-relaxed text-muted">
+    <slot />
+  </div>
+</div>

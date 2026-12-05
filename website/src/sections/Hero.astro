@@ -1,0 +1,62 @@
+---
+import heroImage from "../assets/weather_bg.jpg";
+import heroImagePhone from "../assets/weather_bg_phone.jpg";
+import Container from "../components/ui/Container.astro";
+import Button from "../components/ui/Button.astro";
+import Icon from "../components/ui/Icon.astro";
+import ReleaseBadge from "../components/ReleaseBadge.astro";
+import { LINKS } from "../data/site";
+---
+
+<section
+  id="home"
+  class="hero-bg relative isolate h-[48rem] overflow-hidden sm:h-[52rem] lg:h-auto"
+>
+  <!-- Below lg the section has a fixed height; the text and buttons sit together at the top -->
+  <Container class="pb-16 pt-[6.5rem] lg:pb-24">
+    <div class="max-w-[34rem]">
+      <ReleaseBadge />
+      <h1
+        class="mt-6 text-[3rem] font-extrabold leading-[1.02] tracking-[-0.035em] text-white sm:text-[4.75rem]"
+      >
+        Weather at a glance, right on your desktop.
+      </h1>
+      <p class="mt-6 max-w-[32rem] text-[1.25rem] leading-[1.65] text-white/80">
+        <span class="sm:hidden">
+          A free weather app for Linux, with forecasts, air quality and a one-line summary of the
+          next few hours.
+        </span>
+        <span class="hidden sm:inline">
+          Mousam is a free weather app for Linux. It shows current conditions, hourly and 7-day
+          forecasts and air quality, and sums up the next few hours in one sentence.
+        </span>
+      </p>
+      <div class="mt-9 flex flex-wrap items-center gap-3">
+        <Button href="#install">
+          <Icon name="download" />
+          Install
+        </Button>
+        <Button href={LINKS.repo} variant="secondary">
+          <Icon name="github" brand />
+          Source
+        </Button>
+      </div>
+    </div>
+  </Container>
+
+  <!-- Behind the text. Below lg: the wide picture in the lower right of the section (which has a fixed
+       height), with the hero background around it. On phones it is 166.7% as wide as the screen
+       and pushed 12% past the right edge, so some of its right side is hidden. Its top 21.5% is plain sky that fades
+       in (see .hero-art), so there is no edge. From lg up: the original picture on the right
+       62%, fading into the blue on its left. -->
+  <picture>
+    <source media="(min-width: 1024px)" srcset={heroImage.src} />
+    <img
+      src={heroImagePhone.src}
+      alt=""
+      class="hero-art absolute -right-[12%] bottom-0 -z-10 block h-auto w-[166.7%] max-w-none sm:right-0 sm:w-full lg:bottom-auto lg:right-0 lg:top-14 lg:h-[calc(100%-3.5rem)] lg:w-[62%] lg:max-w-full lg:object-cover lg:object-right"
+    />
+  </picture>
+  <!-- Below lg: darkens the picture where the text is, so the text stays readable over it -->
+  <div aria-hidden="true" class="hero-shade absolute inset-0 -z-10 lg:hidden"></div>
+</section>

@@ -1,0 +1,13 @@
+---
+// A rounded panel on the page background. Other attributes go to the element.
+interface Props {
+  class?: string;
+  [attribute: string]: unknown;
+}
+
+const { class: className = "", ...attrs } = Astro.props;
+---
+
+<div class:list={["rounded-[1.75rem] border border-white/5 bg-card", className]} {...attrs}>
+  <slot />
+</div>

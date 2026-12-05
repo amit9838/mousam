@@ -1,0 +1,38 @@
+---
+import { RELEASES_URL } from "../data/site";
+import Icon from "./ui/Icon.astro";
+import { latestReleaseNotes } from "../data/release";
+
+// The version known when the site was built; the script below shows a newer one if there is one
+const { version } = latestReleaseNotes();
+---
+
+<a
+  data-release-badge
+  href={RELEASES_URL}
+  target="_blank"
+  rel="noreferrer"
+  class="inline-flex max-w-full items-center gap-2.5 whitespace-nowrap rounded-full bg-white/10 px-4 py-2 text-sm transition-colors hover:bg-white/15"
+>
+  <span class="size-2 rounded-full bg-yellow-300" aria-hidden="true"></span>
+  <span data-release-text class="font-semibold">Mousam {version} is out</span>
+  <Icon name="chevron-right" class="text-xs text-white/70" />
+</a>
+
+<script>
+  import { cachedRelease, loadLatestRelease } from "../scripts/latestRelease.js";
+
+  // Shows the latest GitHub release. A version saved by an earlier visit is shown at
+  // once; the built-in version stays if GitHub cannot be reached.
+  const badge = document.querySelector<HTMLAnchorElement>("[data-release-badge]")!;
+  const text = badge.querySelector("[data-release-text]")!;
+
+  function show(release: { version: string; url: string }) {
+    badge.href = release.url;
+    text.textContent = `Mousam ${release.version} is out`;
+  }
+
+  const saved = cachedRelease();
+  if (saved) show(saved);
+  loadLatestRelease().then((latest) => latest && show(latest));
+</script>

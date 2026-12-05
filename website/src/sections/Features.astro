@@ -1,0 +1,22 @@
+---
+import Section from "../components/ui/Section.astro";
+import SectionHeading from "../components/ui/SectionHeading.astro";
+import ItemList from "../components/ui/ItemList.astro";
+import ListItem from "../components/ui/ListItem.astro";
+import { FITS, SHOWS } from "../data/site";
+---
+
+<Section id="features">
+  <SectionHeading
+    title="What's inside"
+    lead="Built with GTK 4 and libadwaita, so it looks at home on GNOME and follows your light or dark style."
+  />
+  <div class="mt-14 grid gap-x-16 gap-y-10 md:grid-cols-2">
+    <ItemList label="What it shows">
+      {SHOWS.map((item) => <ListItem icon={item.icon} title={item.title}>{item.text}</ListItem>)}
+    </ItemList>
+    <ItemList label="How it fits your day">
+      {FITS.map((item) => <ListItem icon={item.icon} title={item.title}>{item.text}</ListItem>)}
+    </ItemList>
+  </div>
+</Section>

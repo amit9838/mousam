@@ -1,0 +1,12 @@
+---
+// The page's content column: 70rem wide with 1.5rem of side padding.
+interface Props {
+  class?: string;
+}
+
+const { class: className = "" } = Astro.props;
+---
+
+<div class:list={["mx-auto w-full max-w-[70rem] px-6", className]}>
+  <slot />
+</div>

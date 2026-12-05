@@ -1,0 +1,137 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Adwaita Sans and Adwaita Mono, GNOME's fonts (SIL OFL 1.1, see public/fonts/LICENSE-OFL.txt).
+   Latin subsets; Adwaita Sans is variable, so one file covers every weight. */
+@font-face {
+  font-family: "Adwaita Sans";
+  src: url("../fonts/AdwaitaSans.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Adwaita Mono";
+  src: url("../fonts/AdwaitaMono.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-page font-sans text-white selection:bg-sky-500/30;
+  }
+
+  /* Sections have a fixed header over them when scrolled to from the nav */
+  section[id] {
+    scroll-margin-top: 1rem;
+  }
+}
+
+@layer components {
+  /* Left padding that lines a full-width scroller up with the page's content column
+     (Container: max 70rem wide, 1.5rem side padding) */
+  .edge-gutter {
+    padding-inline-start: max(1.5rem, calc((100vw - 70rem) / 2 + 1.5rem));
+    scroll-padding-inline-start: max(1.5rem, calc((100vw - 70rem) / 2 + 1.5rem));
+  }
+
+  /* The hero's background */
+  .hero-bg {
+    background-image: linear-gradient(to bottom, #1f5492, #586a82 72%, #1e2027);
+  }
+
+  /* A dark layer over the hero artwork on phones, under the text: strongest at the top and on
+     the left, where the text is, and gone at the bottom, where the picture is shown whole. */
+  .hero-shade {
+    background-image:
+      linear-gradient(to right, rgb(22 36 60 / 0.55), transparent 75%),
+      linear-gradient(to bottom, rgb(22 36 60 / 0.6), rgb(22 36 60 / 0.5) 45%, transparent 80%);
+  }
+
+  /* Hero artwork, behind the text. Below lg it fades in over the plain sky at the top of the
+     phone picture (its top 21.5%), out at the bottom, and (on phones, where only its right part
+     shows) in from the left. From lg up it fades towards the text on its left instead. */
+  .hero-art {
+    mask-image:
+      linear-gradient(to right, transparent, black 30%),
+      linear-gradient(
+        to bottom,
+        transparent,
+        rgb(0 0 0 / 0.15) 5%,
+        rgb(0 0 0 / 0.5) 11%,
+        rgb(0 0 0 / 0.85) 17%,
+        black 21.5%,
+        black 72%,
+        rgb(0 0 0 / 0.7) 84%,
+        rgb(0 0 0 / 0.3) 93%,
+        transparent
+      );
+    mask-composite: intersect;
+    -webkit-mask-image:
+      linear-gradient(to right, transparent, black 30%),
+      linear-gradient(
+        to bottom,
+        transparent,
+        rgb(0 0 0 / 0.15) 5%,
+        rgb(0 0 0 / 0.5) 11%,
+        rgb(0 0 0 / 0.85) 17%,
+        black 21.5%,
+        black 72%,
+        rgb(0 0 0 / 0.7) 84%,
+        rgb(0 0 0 / 0.3) 93%,
+        transparent
+      );
+    -webkit-mask-composite: source-in;
+  }
+
+  @media (min-width: 1024px) {
+    .hero-art {
+      mask-image:
+        linear-gradient(to right, transparent, black 40%),
+        linear-gradient(to bottom, transparent, black 6rem, black 85%, transparent);
+      mask-composite: intersect;
+      -webkit-mask-image:
+        linear-gradient(to right, transparent, black 40%),
+        linear-gradient(to bottom, transparent, black 6rem, black 85%, transparent);
+      -webkit-mask-composite: source-in;
+    }
+  }
+
+  /* The two support buttons (Button variants "coffee" and "sponsor"): white text on a soft
+     tint of Buy Me a Coffee's yellow and GitHub Sponsors' pink */
+  .btn-coffee {
+    background-color: rgb(255 221 0 / 0.15);
+    color: #fff;
+  }
+
+  .btn-coffee:hover {
+    background-color: rgb(255 221 0 / 0.25);
+  }
+
+  .btn-sponsor {
+    background-color: rgb(191 57 137 / 0.25);
+    color: #fff;
+  }
+
+  .btn-sponsor:hover {
+    background-color: rgb(191 57 137 / 0.4);
+  }
+
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+}

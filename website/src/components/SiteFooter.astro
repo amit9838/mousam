@@ -1,0 +1,44 @@
+---
+import logo from "../assets/mousam.svg";
+import Container from "./ui/Container.astro";
+import { FOOTER_LINKS } from "../data/site";
+
+// Counts visits with hitscounter.dev. The service counts every time this image is
+// requested, so it is loaded once per page view. It stays hidden: open the site with
+// ?visits (https://amit9838.github.io/mousam/?visits) to show the badge.
+// Local development is not counted.
+const COUNTER_URL =
+  "https://hitscounter.dev/api/hit?url=https%3A%2F%2Famit9838.github.io%2Fmousam%2F&label=Visits&icon=github&color=%23198754&message=&style=flat&tz=UTC";
+const countVisits = import.meta.env.PROD;
+---
+
+<footer class="border-t border-white/10 bg-deep">
+  <Container class="flex flex-col gap-6 py-10 sm:flex-row sm:items-center sm:justify-between">
+    <div class="flex items-center gap-4">
+      <img src={logo.src} alt="" class="size-8" />
+      <div>
+        <p class="font-semibold leading-tight text-white">Mousam</p>
+        <p class="mt-0.5 text-sm text-muted">Free software under GPL-3.0-or-later</p>
+      </div>
+    </div>
+    <nav class="flex flex-wrap gap-x-6 gap-y-2 text-[0.9375rem] text-muted" aria-label="Project">
+      {
+        FOOTER_LINKS.map((link) => (
+          <a href={link.href} class="transition-colors hover:text-white">
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+    {countVisits && <img id="visit-counter" src={COUNTER_URL} alt="" aria-hidden="true" class="hidden" />}
+  </Container>
+</footer>
+
+<script>
+  const counter = document.getElementById("visit-counter");
+  if (counter && new URLSearchParams(window.location.search).has("visits")) {
+    counter.classList.remove("hidden");
+    counter.setAttribute("alt", "Visits");
+    counter.removeAttribute("aria-hidden");
+  }
+</script>

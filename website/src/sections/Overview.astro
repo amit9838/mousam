@@ -1,0 +1,42 @@
+---
+import Section from "../components/ui/Section.astro";
+import SectionHeading from "../components/ui/SectionHeading.astro";
+import TextLink from "../components/ui/TextLink.astro";
+import NotificationCard from "../components/NotificationCard.astro";
+import rain from "../assets/weather/rain.svg";
+import sun from "../assets/weather/clear-day.svg";
+import storm from "../assets/weather/thunderstorms.svg";
+import { LINKS } from "../data/site";
+---
+
+<Section id="overview" tightTop>
+  <div class="grid items-center gap-16 lg:grid-cols-2">
+    <div>
+      <SectionHeading title="The next few hours, in one sentence." class="max-w-[26rem]" />
+      <div class="mt-5 max-w-[29rem] space-y-4 text-[1.0625rem] leading-relaxed text-muted">
+        <p>
+          Mousam reads the hourly forecast and tells you what matters in a single line at the top
+          of the window: when the rain starts, how long the UV stays high, whether a storm is
+          coming.
+        </p>
+        <p>
+          Minimise it, switch to compact mode or close it with <span class="text-white">Run in Background</span>{" "}
+          turned on, and the same line arrives as a desktop notification.
+        </p>
+      </div>
+      <p class="mt-8 text-[1.0625rem]">
+        <TextLink href={LINKS.overviewRules}>How Mousam decides what to say</TextLink>
+      </p>
+    </div>
+
+    <div class="space-y-3" aria-label="Example overview notifications">
+      <NotificationCard icon={rain.src} time="now">Rain likely around 5:00 PM (70% chance).</NotificationCard>
+      <NotificationCard icon={sun.src} time="2 h ago" depth={1}>
+        UV is very high until about 3:00 PM. Use sunscreen and cover up.
+      </NotificationCard>
+      <NotificationCard icon={storm.src} time="yesterday" depth={2}>
+        Thunderstorms are likely around 6:00 PM. Plan to be indoors by then.
+      </NotificationCard>
+    </div>
+  </div>
+</Section>

@@ -1,0 +1,31 @@
+---
+/**
+ * One piece of press: an icon, a title and where it came from (`meta`). A link when `href`
+ * is given, plain text until then.
+ */
+import Icon from "./ui/Icon.astro";
+
+interface Props {
+  icon: string;
+  brand?: boolean;
+  title: string;
+  meta: string;
+  href?: string;
+}
+
+const { icon, brand = false, title, meta, href } = Astro.props;
+const Tag = href ? "a" : "div";
+---
+
+<Tag
+  href={href}
+  target={href ? "_blank" : undefined}
+  rel={href ? "noreferrer" : undefined}
+  class:list={["grid grid-cols-[1.25rem_1fr] gap-x-4 py-4", href && "group"]}
+>
+  <Icon name={icon} brand={brand} class:list={["mt-1 text-center", icon === "youtube" ? "text-[#f66151]" : "text-link"]} />
+  <div>
+    <h3 class="text-[1.0625rem] font-semibold leading-snug text-white group-hover:underline">{title}</h3>
+    <p class="mt-1.5 text-base leading-snug text-muted">{meta}</p>
+  </div>
+</Tag>

@@ -1,0 +1,56 @@
+---
+import Section from "../components/ui/Section.astro";
+import SectionHeading from "../components/ui/SectionHeading.astro";
+import TextLink from "../components/ui/TextLink.astro";
+import Icon from "../components/ui/Icon.astro";
+import Stat from "../components/Stat.astro";
+import PressLink from "../components/PressLink.astro";
+import { flathubInstalls } from "../data/flathub";
+import { AI_OVERVIEW, DISTRO_COUNT, FEATURED, LINKS, REVIEW } from "../data/site";
+
+const installs = await flathubInstalls();
+const number = (value: number) => value.toLocaleString("en-US");
+---
+
+<Section id="reviews" tone="band" compact class="border-b-0">
+  <SectionHeading title="In the wild" />
+
+  <div class="mt-8 grid gap-8 lg:grid-cols-[1fr_20rem] lg:gap-x-12">
+    <figure>
+      <blockquote class="max-w-[34rem] text-[1.5rem] font-normal leading-snug tracking-tight text-white/85 sm:text-[1.75rem]">
+        {REVIEW.lead} {REVIEW.quote}
+      </blockquote>
+      <figcaption class="mt-4 text-[1.0625rem] text-muted">
+        {REVIEW.author},{" "}
+        {REVIEW.href ? <TextLink href={REVIEW.href}>{REVIEW.outlet}</TextLink> : REVIEW.outlet}
+      </figcaption>
+    </figure>
+
+    <div class="space-y-6 lg:border-l lg:border-white/10 lg:pl-12">
+      <Stat value={number(installs.total)} icon="download">
+        installs on <TextLink href={LINKS.flathub}>Flathub</TextLink>
+      </Stat>
+      <div class="border-t border-white/10 pt-6">
+        <Stat value={DISTRO_COUNT} icon="linux" brand>Linux distributions package it, besides Flathub and Snap</Stat>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-10">
+    <h3 class="pb-3 text-[1.0625rem] font-semibold text-white/60">Featured by</h3>
+    <div class="grid border-t border-white/10 md:grid-cols-3 md:divide-x md:divide-white/10">
+      {
+        FEATURED.map((item) => (
+          <div class="md:px-8 md:first:pl-0 md:last:pr-0">
+            <PressLink {...item} />
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  <p class="mt-2 grid max-w-[46rem] grid-cols-[1.25rem_1fr] gap-x-4 text-[1.0625rem] leading-relaxed text-muted">
+    <Icon name="google" brand class="mt-1.5 text-center text-white/70" />
+    <span>{AI_OVERVIEW}</span>
+  </p>
+</Section>

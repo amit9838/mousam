@@ -1,0 +1,47 @@
+---
+import Section from "../components/ui/Section.astro";
+import SectionHeading from "../components/ui/SectionHeading.astro";
+import Container from "../components/ui/Container.astro";
+import Button from "../components/ui/Button.astro";
+import Icon from "../components/ui/Icon.astro";
+import ScreenshotCard from "../components/ScreenshotCard.astro";
+import { SCREENSHOTS } from "../data/site";
+---
+
+<Section id="showcase" tone="band" flush>
+  <div data-showcase>
+    <Container class="flex items-center justify-between gap-4">
+      <SectionHeading title="A closer look" />
+      <div class="hidden gap-2 sm:flex">
+        <Button data-direction="-1" variant="subtle" size="icon" aria-label="Previous screenshot" class="bg-card hover:bg-white/15">
+          <Icon name="chevron-left" class="text-sm" />
+        </Button>
+        <Button data-direction="1" variant="subtle" size="icon" aria-label="Next screenshot" class="bg-card hover:bg-white/15">
+          <Icon name="chevron-right" class="text-sm" />
+        </Button>
+      </div>
+    </Container>
+
+    <!-- Full-width scroller whose first card lines up with the content column -->
+    <div
+      data-track
+      class="edge-gutter scrollbar-none mt-10 flex snap-x snap-mandatory gap-6 overflow-x-auto pe-6"
+    >
+      {SCREENSHOTS.map((shot) => <ScreenshotCard {...shot} />)}
+    </div>
+  </div>
+</Section>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-showcase]")!;
+  const track = root.querySelector<HTMLElement>("[data-track]")!;
+
+  // Move by one card (plus the 1.5rem gap between cards)
+  root.querySelectorAll<HTMLButtonElement>("[data-direction]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const card = track.querySelector<HTMLElement>("[data-slide]")!;
+      const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      track.scrollBy({ left: Number(button.dataset.direction) * (card.offsetWidth + gap), behavior: "smooth" });
+    });
+  });
+</script>

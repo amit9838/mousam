@@ -1,0 +1,31 @@
+---
+import Section from "../components/ui/Section.astro";
+import SectionHeading from "../components/ui/SectionHeading.astro";
+import TextLink from "../components/ui/TextLink.astro";
+import AuthorCard from "../components/AuthorCard.astro";
+import { AUTHOR, LINKS } from "../data/site";
+---
+
+<Section id="about" divider>
+  <div class="grid items-center gap-12 lg:grid-cols-[1fr_28rem] lg:gap-x-16">
+    <div>
+      <SectionHeading title="About" />
+      <div class="mt-6 max-w-[34rem] space-y-5 text-[1.0625rem] leading-relaxed text-muted">
+        <p>
+          Mousam means weather in Hindi. It is written in Python with GTK 4 and libadwaita,
+          and draws its graphs with Cairo.
+        </p>
+        <p>
+          Forecasts come from the free <TextLink href={LINKS.openMeteo}>Open-Meteo</TextLink> API,
+          which is sent only the coordinates or search text it needs. There is no account, no
+          analytics and no Mousam server, and your settings and saved places stay on your computer.{" "}
+          <TextLink href={LINKS.readmePrivacy}>Read the privacy details</TextLink>
+        </p>
+        <p>
+          It is released under the <TextLink href={LINKS.gpl}>GPL-3.0-or-later</TextLink> licence.
+        </p>
+      </div>
+    </div>
+    <AuthorCard {...AUTHOR} class="-mx-2 sm:mx-0" />
+  </div>
+</Section>

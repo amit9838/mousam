@@ -184,7 +184,7 @@ data/                     gschema, .desktop, appdata, icons (app icon, default_i
 po/                       translations (POTFILES, LINGUAS, mousam.pot, *.po)
 snap/                     Snap packaging (snapcraft.yaml)
 docs/                     overview-rules.md (source of truth for the overview), screenshots/; local *-plan.md files
-website/                  the project website (React + Vite + Tailwind), separate from the app
+website/                  the project website (Astro + Tailwind), separate from the app
 ```
 
 ### 4.2 Layers

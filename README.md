@@ -131,7 +131,7 @@ Thanks to all the contributors have helped in the development project so that op
 <img src="https://contrib.rocks/image?repo=amit9838/mousam&columns=10"/>
 </a>
 
-See the [contribution guide](CONTRIBUTION_GUIDE.md) to report a bug, suggest a feature or send a change.
+See the [contribution guide](CONTRIBUTION_GUIDE.md) to report a bug, suggest a feature or send a change. Developers can also read the [developer docs](https://amit9838.github.io/mousam-docs/).
 
 ### Translations
 
