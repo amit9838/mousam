@@ -1,0 +1,34 @@
+---
+/**
+ * A desktop notification, as Mousam sends one. The message is the slot.
+ * `depth` 0 is the newest; older ones sit further in and fade.
+ */
+import appIcon from "../assets/mousam.svg";
+
+interface Props {
+  icon: string;
+  time: string;
+  depth?: 0 | 1 | 2;
+}
+
+const { icon, time, depth = 0 } = Astro.props;
+const offsets = ["", "md:ml-5", "md:ml-10"];
+const fades = ["text-white", "text-white/80", "text-white/60"];
+---
+
+<div
+  class:list={[
+    "flex gap-4 rounded-[1.25rem] border border-white/5 bg-card px-5 py-4 shadow-xl shadow-black/20",
+    offsets[depth],
+  ]}
+>
+  <img src={icon} alt="" class:list={["size-10 shrink-0", depth === 2 && "opacity-60 grayscale"]} />
+  <div class="min-w-0">
+    <p class="flex items-center gap-2 text-[0.8125rem] text-white/55">
+      <img src={appIcon.src} alt="" class="size-3.5" />
+      Mousam <span aria-hidden="true">·</span>
+      {time}
+    </p>
+    <p class:list={["mt-1 text-[1.0625rem] font-semibold leading-snug", fades[depth]]}><slot /></p>
+  </div>
+</div>

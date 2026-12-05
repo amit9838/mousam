@@ -1,0 +1,16 @@
+---
+// A list of ListItems between thin lines, with an optional small label above.
+interface Props {
+  label?: string;
+  class?: string;
+}
+
+const { label, class: className = "" } = Astro.props;
+---
+
+<div class={className}>
+  {label && <h3 class="pb-3 text-[1.0625rem] font-semibold text-white/60">{label}</h3>}
+  <ul class="border-t border-white/10">
+    <slot />
+  </ul>
+</div>

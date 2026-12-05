@@ -1,0 +1,14 @@
+---
+// A link inside running text.
+interface Props {
+  href: string;
+}
+
+const { href, ...attrs } = Astro.props;
+---
+
+<a
+  href={href}
+  class="text-link underline decoration-link/40 underline-offset-[3px] transition-colors hover:decoration-link"
+  {...attrs}><slot /></a
+>

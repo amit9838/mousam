@@ -1,0 +1,48 @@
+---
+/**
+ * A pill button. With `href` it is a link, without it a <button>.
+ *
+ * - variant: "primary" (blue), "secondary" (translucent, for coloured backgrounds),
+ *   "subtle" (translucent on dark pages, e.g. the GitHub pill)
+ * - size: "md" (labelled) or "icon" (round, for one icon)
+ * Any other attribute (target, rel, id, aria-label, ...) goes to the element.
+ */
+interface Props {
+  href?: string;
+  variant?: "primary" | "secondary" | "subtle";
+  size?: "md" | "icon";
+  class?: string;
+  [attribute: string]: unknown;
+}
+
+const { href, variant = "primary", size = "md", class: className = "", ...attrs } = Astro.props;
+
+const variants = {
+  primary: "bg-accent text-white hover:bg-[#3584e4]",
+  secondary: "bg-white/15 text-white hover:bg-white/25",
+  subtle: "bg-white/10 text-white hover:bg-white/20",
+};
+const sizes = {
+  md: "h-11 gap-2 px-5 text-[0.9375rem]",
+  icon: "size-11",
+};
+
+const classes = [
+  "inline-flex items-center justify-center rounded-full font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white",
+  variants[variant],
+  sizes[size],
+  className,
+].join(" ");
+---
+
+{
+  href ? (
+    <a href={href} class={classes} {...attrs}>
+      <slot />
+    </a>
+  ) : (
+    <button type="button" class={classes} {...attrs}>
+      <slot />
+    </button>
+  )
+}

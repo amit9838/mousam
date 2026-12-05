@@ -1,0 +1,35 @@
+---
+/**
+ * One row of an ItemList: an icon, a title and a line of text (the slot).
+ * With `href` the whole row is a link and shows an "opens elsewhere" arrow.
+ */
+import Icon from "./Icon.astro";
+
+interface Props {
+  icon: string;
+  title: string;
+  href?: string;
+}
+
+const { icon, title, href } = Astro.props;
+const Tag = href ? "a" : "div";
+---
+
+<li class="border-b border-white/10">
+  <Tag
+    href={href}
+    class:list={[
+      "grid gap-x-4 py-[1.375rem]",
+      href
+        ? "grid-cols-[1.25rem_1fr_auto] px-3 transition-colors hover:bg-white/[0.03]"
+        : "grid-cols-[1.25rem_1fr]",
+    ]}
+  >
+    <Icon name={icon} class="mt-1 text-center text-[0.9375rem] text-link" />
+    <div>
+      <h3 class="text-[1.0625rem] font-semibold leading-snug text-white">{title}</h3>
+      <p class="mt-1 text-[1.0625rem] leading-relaxed text-muted"><slot /></p>
+    </div>
+    {href && <Icon name="arrow-up-right-from-square" class="mt-1 text-sm text-white/50" />}
+  </Tag>
+</li>

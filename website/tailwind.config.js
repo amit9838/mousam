@@ -8,14 +8,13 @@ export default {
         mono: ['"Adwaita Mono"', "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
       },
       colors: {
-        primary: "#131E27",
-        secondary: "#222A31",
-        dimWhite: "#BBBBBB",
-        fullWhite: "#fff",
-        card: "#A6A6A6",
-        skyBlue: "#166EAE",
-        dustOrange: "#C3A192",
-        blueGrey: "#7B8389",
+        page: "#1e2027", // page background
+        band: "#191b21", // the darker background of alternate sections
+        deep: "#18191f", // the footer
+        card: "#292c35", // cards
+        muted: "#a3a6ae", // body text
+        link: "#78aeed", // links and icons
+        accent: "#1c71d8", // the main button
       },
     },
   },

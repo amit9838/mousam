@@ -28,45 +28,48 @@
   }
 
   body {
-    @apply bg-zinc-900 text-white selection:bg-sky-500/30 selection:text-sky-200;
+    @apply bg-page font-sans text-white selection:bg-sky-500/30;
+  }
+
+  /* Sections have a fixed header over them when scrolled to from the nav */
+  section[id] {
+    scroll-margin-top: 1rem;
   }
 }
 
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 10px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #333;
-  border-radius: 10px;
-  border: 2px solid #000;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #444;
-}
-
-/* Blueprint Utility Classes */
 @layer components {
-  .blueprint-grid {
-    @apply grid grid-cols-12 relative border-t border-white/10;
+  /* Left padding that lines a full-width scroller up with the page's content column
+     (Container: max 70rem wide, 1.5rem side padding) */
+  .edge-gutter {
+    padding-inline-start: max(1.5rem, calc((100vw - 70rem) / 2 + 1.5rem));
+    scroll-padding-inline-start: max(1.5rem, calc((100vw - 70rem) / 2 + 1.5rem));
   }
 
-  .blueprint-col-sidebar {
-    @apply col-span-1 md:col-span-1 border-r border-white/10 hidden md:flex items-center justify-center relative;
+  /* Hero artwork: fades out at its top and bottom edges, and from lg up (when it sits behind
+     the text) on its left edge too */
+  .hero-art {
+    mask-image: linear-gradient(to bottom, transparent, black 3rem, black 85%, transparent);
+    -webkit-mask-image: linear-gradient(to bottom, transparent, black 3rem, black 85%, transparent);
   }
 
-  .blueprint-col-content {
-    @apply col-span-12 md:col-span-11 p-8 md:p-16 relative border-t border-white/5 md:border-t-0;
+  @media (min-width: 1024px) {
+    .hero-art {
+      mask-image:
+        linear-gradient(to right, transparent, black 40%),
+        linear-gradient(to bottom, transparent, black 6rem, black 85%, transparent);
+      mask-composite: intersect;
+      -webkit-mask-image:
+        linear-gradient(to right, transparent, black 40%),
+        linear-gradient(to bottom, transparent, black 6rem, black 85%, transparent);
+      -webkit-mask-composite: source-in;
+    }
   }
 
-  .blueprint-marker {
-    @apply absolute w-1.5 h-1.5 bg-sky-400 rounded-full z-20;
-    box-shadow: 0 0 10px 2px rgba(56, 189, 248, 0.5);
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
   }
 }

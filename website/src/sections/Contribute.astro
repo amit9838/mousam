@@ -1,0 +1,32 @@
+---
+import Section from "../components/ui/Section.astro";
+import SectionHeading from "../components/ui/SectionHeading.astro";
+import ItemList from "../components/ui/ItemList.astro";
+import ListItem from "../components/ui/ListItem.astro";
+import { HELP, LINKS } from "../data/site";
+---
+
+<Section id="contribute" divider>
+  <div class="grid gap-12 lg:grid-cols-[1fr_33.75rem] lg:gap-x-16">
+    <div>
+      <SectionHeading title="Help make it better" lead="Mousam is free software, shaped by the people who use it." />
+      <a href={LINKS.contributors} class="mt-8 inline-block">
+        <img
+          src="https://contrib.rocks/image?repo=amit9838/mousam&columns=10"
+          alt="Avatars of Mousam's contributors"
+          loading="lazy"
+          class="max-w-full"
+        />
+      </a>
+    </div>
+    <ItemList class="self-start lg:mt-4">
+      {
+        HELP.map((item) => (
+          <ListItem icon={item.icon} title={item.title} href={item.href}>
+            {item.text}
+          </ListItem>
+        ))
+      }
+    </ItemList>
+  </div>
+</Section>

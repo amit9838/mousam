@@ -1,0 +1,45 @@
+---
+import heroImage from "../assets/weather_bg.jpg";
+import Container from "../components/ui/Container.astro";
+import Button from "../components/ui/Button.astro";
+import Icon from "../components/ui/Icon.astro";
+import ReleaseBadge from "../components/ReleaseBadge.astro";
+import { LINKS } from "../data/site";
+---
+
+<section
+  id="home"
+  class="relative isolate overflow-hidden bg-gradient-to-b from-[#1f5492] via-[#3a72b3] via-[72%] to-page"
+>
+  <Container class="pb-8 pt-[6.5rem] lg:pb-24">
+    <div class="max-w-[34rem]">
+      <ReleaseBadge />
+      <h1
+        class="mt-6 text-[3rem] font-extrabold leading-[1.02] tracking-[-0.035em] text-white sm:text-[4.75rem]"
+      >
+        Weather at a glance, right on your desktop.
+      </h1>
+      <p class="mt-6 max-w-[32rem] text-[1.25rem] leading-[1.65] text-white/80">
+        Mousam is a free weather app for Linux. It shows current conditions, hourly and 7-day
+        forecasts and air quality, and sums up the next few hours in one sentence.
+      </p>
+      <div class="mt-9 flex flex-col items-start gap-3 sm:flex-row">
+        <Button href="#install">
+          <Icon name="download" />
+          Install Mousam
+        </Button>
+        <Button href={LINKS.repo} variant="secondary">
+          <Icon name="github" brand />
+          View source
+        </Button>
+      </div>
+    </div>
+  </Container>
+
+  <!-- Phones: under the buttons. From lg up: behind the text, fading into the blue on its left. -->
+  <img
+    src={heroImage.src}
+    alt=""
+    class="hero-art block h-64 w-full object-cover object-[70%_50%] sm:h-80 lg:absolute lg:right-0 lg:top-14 lg:-z-10 lg:h-[calc(100%-3.5rem)] lg:w-[62%] lg:object-right"
+  />
+</section>

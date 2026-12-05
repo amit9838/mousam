@@ -1,0 +1,12 @@
+---
+// A Font Awesome icon: <Icon name="github" brand />. Decorative, so hidden from screen readers.
+interface Props {
+  name: string;
+  brand?: boolean;
+  class?: string;
+}
+
+const { name, brand = false, class: className = "" } = Astro.props;
+---
+
+<i class:list={[brand ? "fa-brands" : "fa-solid", `fa-${name}`, className]} aria-hidden="true"></i>

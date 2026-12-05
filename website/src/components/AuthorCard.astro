@@ -1,0 +1,43 @@
+---
+import Card from "./ui/Card.astro";
+import Button from "./ui/Button.astro";
+import Icon from "./ui/Icon.astro";
+
+interface Props {
+  name: string;
+  avatar: string;
+  bio: string;
+  links: { label: string; icon: string; href: string; text?: string }[];
+  class?: string;
+}
+
+const { name, avatar, bio, links, class: className = "" } = Astro.props;
+---
+
+<Card class:list={["p-6 sm:p-8", className]}>
+  <div class="flex items-center gap-4">
+    <img src={avatar} alt="" class="size-16 rounded-full bg-white/10 object-cover" />
+    <div>
+      <p class="text-sm text-white/60">Made by</p>
+      <p class="text-xl font-bold leading-tight text-white">{name}</p>
+    </div>
+  </div>
+  <p class="mt-6 text-[1.0625rem] leading-relaxed text-muted">{bio}</p>
+  <div class="mt-6 flex gap-2">
+    {
+      links.map((link) => (
+        <Button
+          href={link.href}
+          target="_blank"
+          rel="noreferrer"
+          variant="subtle"
+          size={link.text ? "md" : "icon"}
+          aria-label={link.text ? `${link.text} on ${link.label}` : link.label}
+        >
+          <Icon name={link.icon} brand />
+          {link.text}
+        </Button>
+      ))
+    }
+  </div>
+</Card>

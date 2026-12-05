@@ -1,0 +1,146 @@
+// What the page says and links to, kept apart from the components that show it.
+
+export const REPO_URL = "https://github.com/amit9838/mousam";
+export const RELEASES_URL = `${REPO_URL}/releases`;
+const SCREENSHOTS_URL = "https://raw.githubusercontent.com/amit9838/mousam/master/docs/screenshots";
+
+export const LINKS = {
+  repo: REPO_URL,
+  releases: RELEASES_URL,
+  issues: `${REPO_URL}/issues`,
+  overviewRules: `${REPO_URL}/blob/master/docs/overview-rules.md`,
+  readmeBuild: `${REPO_URL}#build`,
+  readmePrivacy: `${REPO_URL}#privacy`,
+  contributionGuide: `${REPO_URL}/blob/master/CONTRIBUTION_GUIDE.md`,
+  contributors: `${REPO_URL}/graphs/contributors`,
+  flathub: "https://flathub.org/apps/io.github.amit9838.mousam",
+  flathubSetup: "https://flathub.org/setup",
+  snapStore: "https://snapcraft.io/mousam",
+  coffee: "https://www.buymeacoffee.com/ami9838",
+  openMeteo: "https://open-meteo.com/",
+  gpl: "https://www.gnu.org/licenses/gpl-3.0.html",
+};
+
+export const NAV_LINKS = [
+  { label: "Features", href: "#features" },
+  { label: "Install", href: "#install" },
+  { label: "Contribute", href: "#contribute" },
+  { label: "About", href: "#about" },
+];
+
+export const FOOTER_LINKS = [
+  { label: "Source code", href: LINKS.repo },
+  { label: "Releases", href: LINKS.releases },
+  { label: "Report a bug", href: LINKS.issues },
+];
+
+export const SCREENSHOTS = [
+  {
+    title: "The main window",
+    text: "Current conditions with a clear level for each, the overview line, and the next hours at a glance.",
+    src: `${SCREENSHOTS_URL}/ss1.png`,
+  },
+  {
+    title: "Hourly and weekly forecasts",
+    text: "Graphs for temperature, wind and precipitation, plus tomorrow and the next seven days.",
+    src: `${SCREENSHOTS_URL}/ss2.png`,
+  },
+  {
+    title: "Air quality",
+    text: "US and EU AQI with pollutants and pollen, and levels based on WHO guidelines.",
+    src: `${SCREENSHOTS_URL}/air_pollutents.png`,
+  },
+  {
+    title: "Night mode",
+    text: "A dark interface that follows your system style, with the sun and moon through the day.",
+    src: `${SCREENSHOTS_URL}/ss3.png`,
+  },
+  {
+    title: "Compact mode",
+    text: "A small window with just the essentials, for a corner of your screen.",
+    src: `${SCREENSHOTS_URL}/compact_mode.png`,
+  },
+  {
+    title: "Preferences",
+    text: "Units, clock, icon style, notifications and running in the background.",
+    src: `${SCREENSHOTS_URL}/preferences.png`,
+  },
+];
+
+export const SHOWS = [
+  {
+    icon: "temperature-half",
+    title: "Current conditions",
+    text: "Temperature, feels like, humidity, wind, pressure, UV index, dew point and visibility, each with a clear level.",
+  },
+  {
+    icon: "chart-line",
+    title: "Detailed forecasts",
+    text: "Hourly graphs, tomorrow and 7 days ahead, with temperature ranges and the chance of rain and snow.",
+  },
+  {
+    icon: "wind",
+    title: "Air quality",
+    text: "US and EU AQI with pollutants, pollen and health advice.",
+  },
+  {
+    icon: "moon",
+    title: "Sun and moon",
+    text: "The sun's path through the day, the moon phase and twilight.",
+  },
+];
+
+export const FITS = [
+  {
+    icon: "location-dot",
+    title: "Saved locations",
+    text: "Switch between cities, see each one's local time and drag them into order.",
+  },
+  {
+    icon: "bell",
+    title: "Runs in the background",
+    text: "Keep Mousam running after you close it, so overview notifications keep coming.",
+  },
+  {
+    icon: "palette",
+    title: "Backgrounds that follow the weather",
+    text: "With a choice of the default or Material icon style.",
+  },
+  {
+    icon: "language",
+    title: "Your units, your language",
+    text: "Metric or imperial, 12 or 24 hour clock, and translated into 21 languages besides English.",
+  },
+];
+
+export const HELP = [
+  {
+    icon: "language",
+    title: "Translate",
+    text: "Add your language or fix a translation.",
+    href: `${REPO_URL}#translations`,
+  },
+  {
+    icon: "code",
+    title: "Write code",
+    text: "Mousam is Python and GTK 4. The guide explains how to get started.",
+    href: LINKS.contributionGuide,
+  },
+  {
+    icon: "bug",
+    title: "Report a bug or ask for a feature",
+    text: "Open an issue on GitHub.",
+    href: LINKS.issues,
+  },
+];
+
+export const AUTHOR = {
+  name: "Amit Chaudhary",
+  avatar: "https://avatars.githubusercontent.com/u/61614402?v=4",
+  bio: "I started Mousam as an exploration of GTK and Python. I care about open source and the collaborative spirit of building tools with beautiful, intuitive interfaces.",
+  links: [
+    { label: "GitHub", icon: "github", href: "https://github.com/amit9838", text: "Follow" },
+    { label: "LinkedIn", icon: "linkedin", href: "https://www.linkedin.com/in/amit-chaudhary-2b8b22199/" },
+    { label: "X", icon: "x-twitter", href: "https://twitter.com/AMIT0539" },
+  ],
+};

@@ -1,0 +1,43 @@
+---
+/**
+ * One full-width band of the page.
+ *
+ * - tone: "page" (the normal background) or "band" (darker, with lines above and below)
+ * - divider: draws a thin line across the content column above the section, for
+ *   neighbouring sections that share a background
+ * - flush: no side padding or content column, for a full-width scroller inside
+ * - tightTop: less space above, for a section that follows the hero
+ */
+interface Props {
+  id?: string;
+  tone?: "page" | "band";
+  divider?: boolean;
+  flush?: boolean;
+  tightTop?: boolean;
+  class?: string;
+}
+
+const { id, tone = "page", divider = false, flush = false, tightTop = false, class: className = "" } = Astro.props;
+---
+
+<section
+  id={id}
+  class:list={[
+    tone === "band" ? "border-y border-white/5 bg-band" : "bg-page",
+    className,
+  ]}
+>
+  {
+    flush ? (
+      <div class="py-16 sm:py-28">
+        <slot />
+      </div>
+    ) : (
+      <div class="mx-auto w-full max-w-[70rem] px-6">
+        <div class:list={[tightTop ? "pb-16 pt-8 sm:pb-28 sm:pt-12" : "py-16 sm:py-28", divider && "border-t border-white/10"]}>
+          <slot />
+        </div>
+      </div>
+    )
+  }
+</section>

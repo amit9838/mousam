@@ -1,0 +1,18 @@
+---
+// A section's title with an optional short lead under it.
+interface Props {
+  title: string;
+  lead?: string;
+  class?: string;
+}
+
+const { title, lead, class: className = "" } = Astro.props;
+---
+
+<div class={className}>
+  <h2 class="text-[2.25rem] font-extrabold leading-[1.15] tracking-tight text-white sm:text-[2.4375rem]">
+    {title}
+  </h2>
+  {lead && <p class="mt-4 max-w-[37.5rem] text-[1.0625rem] leading-relaxed text-muted">{lead}</p>}
+  <slot />
+</div>

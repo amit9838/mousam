@@ -1,0 +1,49 @@
+---
+import Section from "../components/ui/Section.astro";
+import SectionHeading from "../components/ui/SectionHeading.astro";
+import TextLink from "../components/ui/TextLink.astro";
+import CommandBox from "../components/ui/CommandBox.astro";
+import InstallCard from "../components/InstallCard.astro";
+import InstallStep from "../components/InstallStep.astro";
+import { LINKS } from "../data/site";
+---
+
+<Section id="install">
+  <SectionHeading
+    title="Install Mousam"
+    lead="Mousam is on Flathub and the Snap Store. Use whichever your distribution already has."
+  />
+
+  <div class="-mx-2 mt-12 grid gap-6 sm:mx-0 md:grid-cols-2">
+    <InstallCard title="Flatpak">
+      <a slot="badge" href={LINKS.flathub} class="shrink-0 transition-opacity hover:opacity-80">
+        <img src="https://dl.flathub.org/assets/badges/flathub-badge-en.png" alt="Download on Flathub" class="h-11" />
+      </a>
+      <InstallStep title="1. Set up Flatpak">
+        Skip this if your system already has it.
+        <TextLink href={LINKS.flathubSetup}>Setup guide for your distribution</TextLink>
+      </InstallStep>
+      <InstallStep title="2. Install from the terminal">
+        <CommandBox command="flatpak install flathub io.github.amit9838.mousam" />
+      </InstallStep>
+    </InstallCard>
+
+    <InstallCard title="Snap">
+      <a slot="badge" href={LINKS.snapStore} class="shrink-0 transition-opacity hover:opacity-80">
+        <img
+          src="https://github.com/snapcore/snap-store-badges/blob/master/EN/%5BEN%5D-snap-store-black-uneditable.png?raw=true"
+          alt="Get it from the Snap Store"
+          class="h-11"
+        />
+      </a>
+      <InstallStep title="Install from the terminal">
+        <CommandBox command="sudo snap install mousam" />
+        <p class="mt-6">Snap keeps Mousam up to date on its own.</p>
+      </InstallStep>
+    </InstallCard>
+  </div>
+
+  <p class="mt-8 text-[1.0625rem] text-muted">
+    Rather build it yourself? <TextLink href={LINKS.readmeBuild}>Build steps are in the README</TextLink>.
+  </p>
+</Section>

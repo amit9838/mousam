@@ -45,3 +45,15 @@ export async function fetchLatestRelease(signal) {
     return null;
   }
 }
+
+let pending = null;
+
+// The latest release, or null. A saved one that is still fresh is used without a request,
+// and everything on the page that asks shares one request. An old saved one is the answer
+// when GitHub cannot be reached.
+export function loadLatestRelease() {
+  const saved = cachedRelease();
+  if (saved && Date.now() - saved.time < CACHE_MS) return Promise.resolve(saved);
+  pending ??= fetchLatestRelease().then((latest) => latest ?? saved);
+  return pending;
+}
