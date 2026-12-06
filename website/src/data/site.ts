@@ -17,7 +17,7 @@ export const LINKS = {
   flathub: "https://flathub.org/apps/io.github.amit9838.mousam",
   flathubSetup: "https://flathub.org/setup",
   snapStore: "https://snapcraft.io/mousam",
-  coffee: "https://www.buymeacoffee.com/ami9838",
+  coffee: "https://www.buymeacoffee.com/amit9838",
   sponsors: "https://github.com/sponsors/amit9838",
   openMeteo: "https://open-meteo.com/",
   gpl: "https://www.gnu.org/licenses/gpl-3.0.html",

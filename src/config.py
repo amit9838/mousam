@@ -10,7 +10,7 @@ SOURCE_CODE_URL = "https://github.com/amit9838/mousam"
 ISSUE_URL = "https://github.com/amit9838/mousam/issues"
 CONTRIBUTORS_URL = "https://github.com/amit9838/mousam/graphs/contributors"
 TRANSLATE_URL = "https://github.com/amit9838/mousam/tree/master/po"
-BUY_ME_A_COFFEE_URL = "https://www.buymeacoffee.com/ami9838"
+BUY_ME_A_COFFEE_URL = "https://www.buymeacoffee.com/amit9838"
 
 # --- Credits (About dialog) ---
 OPEN_METEO_URL = "https://open-meteo.com/"
