@@ -4,7 +4,7 @@ import favicon from "../assets/mousam.svg";
 import { AUTHOR, LINKS, SCREENSHOTS, SITE } from "../data/site";
 import { latestReleaseNotes } from "../data/release";
 
-// Public files and absolute addresses. The site lives under a base path (/mousam).
+// Public files and absolute addresses. The site is served from the root of its domain, so the base path is empty.
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const origin = Astro.site!.href.replace(/\/$/, "");
 const pageUrl = `${origin}${base}/`;

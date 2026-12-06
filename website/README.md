@@ -11,7 +11,7 @@ Needs Node.js 22.23 or newer.
 Install dependencies
 > npm install
 
-Run locally (http://localhost:4321/mousam/)
+Run locally (http://localhost:4321/)
 > npm run dev
 
 Build to `dist/` and preview it
