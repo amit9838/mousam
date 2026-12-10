@@ -94,6 +94,8 @@ def fetch_current(latitude: float, longitude: float, unit: str) -> Optional[dict
         # Open-Meteo has no pressure unit parameter
         data["current"]["pressure_msl"] = data["current"]["pressure_msl"] * HPA_TO_INHG
         data["current_units"]["pressure_msl"] = "inHg"
+        # Open-Meteo writes miles per hour as "mp/h"
+        data["current_units"]["windspeed_10m"] = "mph"
     return data
 
 
@@ -132,6 +134,7 @@ def fetch_hourly(latitude: float, longitude: float, unit: str) -> Optional[dict]
             value * HPA_TO_INHG for value in data["hourly"]["pressure_msl"]
         ]
         data["hourly_units"]["pressure_msl"] = "inHg"
+        data["hourly_units"]["windspeed_10m"] = "mph"
     return data
 
 

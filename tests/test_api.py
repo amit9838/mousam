@@ -104,6 +104,7 @@ class Current(ApiTestCase):
         self.assertIn("&temperature_unit=fahrenheit", self.url())
         self.assertAlmostEqual(data["current"]["pressure_msl"], 1000 * HPA_TO_INHG)
         self.assertEqual(data["current_units"]["pressure_msl"], "inHg")
+        self.assertEqual(data["current_units"]["windspeed_10m"], "mph")
 
     def test_failure_is_none(self):
         requests.error = FakeRequests.ConnectionError("offline")
@@ -154,6 +155,7 @@ class Forecasts(ApiTestCase):
             data["hourly"]["pressure_msl"], [1000 * HPA_TO_INHG, 1010 * HPA_TO_INHG]
         )
         self.assertEqual(data["hourly_units"]["pressure_msl"], "inHg")
+        self.assertEqual(data["hourly_units"]["windspeed_10m"], "mph")
 
     def test_daily_url_in_gmt(self):
         requests.response = FakeResponse({"daily": {}})
