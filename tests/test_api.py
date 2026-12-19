@@ -164,6 +164,13 @@ class Forecasts(ApiTestCase):
         self.assertIn("&daily=" + ",".join(open_meteo.DAILY_FIELDS), url)
         self.assertIn("&timezone=GMT", url)
 
+    def test_daily_starts_yesterday_in_gmt(self):
+        # West of GMT, late in the evening the city's today is still
+        # yesterday in GMT: the data must still have that day
+        requests.response = FakeResponse({"daily": {}})
+        open_meteo.fetch_daily(41.88, -87.63, "metric")
+        self.assertIn("&past_days=1", self.url())
+
     def test_many_places_in_one_request(self):
         requests.response = FakeResponse([{"a": 1}, {"b": 2}])
         data = open_meteo.fetch_many(["9.93,76.27", "28.6,77.2"], "metric")

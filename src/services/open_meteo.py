@@ -48,6 +48,11 @@ HOURLY_FIELDS = [
     "is_day",
 ]
 
+# Daily data starts this many days before today in GMT. West of GMT, the
+# city's today is still yesterday in GMT for the last hours of its evening,
+# and without that day its sunrise, sunset and high/low are missing.
+DAILY_PAST_DAYS = 1
+
 DAILY_FIELDS = [
     "weathercode",
     "temperature_2m_max",
@@ -140,12 +145,14 @@ def fetch_hourly(latitude: float, longitude: float, unit: str) -> Optional[dict]
 
 @cached()
 def fetch_daily(latitude: float, longitude: float, unit: str) -> Optional[dict]:
-    """The daily forecast of one place, with days in GMT."""
+    """The daily forecast of one place, with days in GMT, from DAILY_PAST_DAYS
+    days before today in GMT."""
     url = (
         OPEN_METEO_BASE_URL
         + f"?latitude={latitude}&longitude={longitude}"
         + f"&daily={','.join(DAILY_FIELDS)}"
         + "&timezone=GMT"
+        + f"&past_days={DAILY_PAST_DAYS}"
         + "&timeformat=unixtime"
         + unit_params(unit)
     )
