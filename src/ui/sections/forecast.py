@@ -25,6 +25,7 @@ from ...config import RAIN_MIN_CHANCE  # noqa: E402
 from ...core.forecast import hourly_precipitation, is_snow_code, rain_drop_count  # noqa: E402
 from ..gtk_utils import weak_connect
 from ...services.selected_city import get_timezone_from_selected_city  # noqa: E402
+from ...services.open_meteo import DAILY_PAST_DAYS
 from ..drawing.temp_range import DrawTempRange  # noqa: E402
 from ..drawing.rain_drops import DrawRainDrops, DrawSnowflakes  # noqa: E402
 
@@ -231,7 +232,8 @@ class Forecast(Gtk.Grid):
         if page == ForecastPage.WEEKLY:
             data_source = daily_forecast_data
             count = self.DAILY_ITEMS
-            offset = 0
+            # Skip the past days the daily data starts with
+            offset = DAILY_PAST_DAYS
         else:  # TOMORROW
             data_source = hourly_forecast_data
             count = self.HOURLY_ITEMS
@@ -240,7 +242,7 @@ class Forecast(Gtk.Grid):
         # Build forecast items
         for idx in range(count):
             if page == ForecastPage.WEEKLY:
-                item_widget = self._create_weekly_item(data_source, idx, narrow_setters)
+                item_widget = self._create_weekly_item(data_source, idx + offset, narrow_setters)
             else:
                 item_widget = self._create_forecast_item(
                     data_source=data_source,
@@ -352,8 +354,8 @@ class Forecast(Gtk.Grid):
         range_box.append(DrawTempRange(
             temp_min,
             temp_max,
-            min(daily.temperature_2m_min.data[:self.DAILY_ITEMS]),
-            max(daily.temperature_2m_max.data[:self.DAILY_ITEMS]),
+            min(daily.temperature_2m_min.data[DAILY_PAST_DAYS:DAILY_PAST_DAYS + self.DAILY_ITEMS]),
+            max(daily.temperature_2m_max.data[DAILY_PAST_DAYS:DAILY_PAST_DAYS + self.DAILY_ITEMS]),
         ).widget)
         high = Gtk.Label(label=f"{temp_max:.0f}°", xalign=0, width_chars=3)
         high.set_css_classes(["text-base", "font-semibold"])
